@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuestõesLingo - Direito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-light: #d7ffb8;
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --blue-light: #ddf4ff;
+      --red: #ff4b4b;
+      --red-dark: #ea2b2b;
+      --red-light: #ffdfe0;
+      --gold: #ffc800;
+      --gold-dark: #e5a500;
+      --purple: #ce82ff;
+      --text: #3c3c3c;
+      --muted: #777777;
+      --border: #e5e5e5;
+      --bg: #f7f9fa;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--card);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--green);
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: 0 3px 0 var(--green-dark);
+    }
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+    }
+    .pill.streak { color: #ff9600; border-color: #ffd8a8; background: #fff4e6; }
+    .pill.correct { color: var(--green-dark); border-color: #b2f2bb; background: #ebfbee; }
+    .pill.wrong { color: var(--red-dark); border-color: #ffc9c9; background: #fff5f5; }
+
+    .btn-icon {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .btn-icon:active { transform: translateY(2px); box-shadow: none; }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 120px;
+      flex: 1;
+    }
+
+    /* 3D Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none !important; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    .btn-green:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--blue-dark);
+    }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--red-dark);
+    }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: #f1f3f5; }
+
+    /* Home / Discipline Selection */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      font-weight: 900;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .controls-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .toggle {
+      width: 48px;
+      height: 28px;
+      background: #ccc;
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .toggle::after {
+      content: '';
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    input:checked + .toggle { background: var(--blue); }
+    input:checked + .toggle::after { transform: translateX(20px); }
+
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .disc-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    .disc-card:hover { transform: translateY(-2px); }
+    .disc-card.selected {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      box-shadow: 0 4px 0 var(--blue-dark);
+    }
+    .disc-title {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    .disc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .disc-progress {
+      height: 8px;
+      background: #e9ecef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .disc-progress-bar {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz View */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 16px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 6px 0 var(--border);
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      color: var(--blue-dark);
+    }
+    .badge.prev-correct {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 1px solid var(--green);
+    }
+    .badge.prev-wrong {
+      background: var(--red-light);
+      color: var(--red-dark);
+      border: 1px solid var(--red);
+    }
+
+    .q-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .q-desc {
+      font-size: 1.12rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .q-desc p { margin: 0 0 10px; }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .ans-btn {
+      padding: 18px;
+      font-size: 1.15rem;
+      border-radius: 18px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.1s ease;
+    }
+    .ans-btn:hover:not(:disabled) { background: #f8f9fa; transform: translateY(-1px); }
+    .ans-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+    .ans-btn.chosen-correct {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green-dark);
+      box-shadow: 0 4px 0 var(--green);
+    }
+    .ans-btn.chosen-wrong {
+      background: var(--red-light);
+      border-color: var(--red);
+      color: var(--red-dark);
+      box-shadow: 0 4px 0 var(--red);
+    }
+
+    /* Bottom Feedback Banner */
+    .feedback-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      border-top: 2px solid var(--border);
+      background: var(--card);
+      z-index: 30;
+      transform: translateY(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .feedback-bar.show { transform: translateY(0); }
+    .feedback-bar.is-correct { background: var(--green-light); border-color: var(--green); }
+    .feedback-bar.is-wrong { background: var(--red-light); border-color: var(--red); }
+
+    .feedback-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feedback-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .feedback-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .is-correct .feedback-title { color: var(--green-dark); }
+    .is-wrong .feedback-title { color: var(--red-dark); }
+    .explanation-box {
+      background: rgba(255,255,255,0.85);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .answer-grid { grid-template-columns: 1fr; }
+      .stats-bar { gap: 6px; font-size: 0.85rem; }
+      .pill { padding: 4px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="btnHome" title="Voltar ao início">
+      <div class="brand-icon"><i data-lucide="graduation-cap" style="width:22px;height:22px;"></i></div>
+      <span>QuestõesLingo</span>
+    </div>
+    <div class="stats-bar">
+      <div class="pill streak" title="Sequência de acertos"><i data-lucide="flame" style="width:18px;height:18px;"></i> <span id="statStreak">0</span></div>
+      <div class="pill correct" title="Total de acertos"><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i> <span id="statCorrect">0</span></div>
+      <div class="pill wrong" title="Total de erros"><i data-lucide="x-circle" style="width:18px;height:18px;"></i> <span id="statWrong">0</span></div>
+      <button class="btn-icon" id="btnSound" title="Ativar/Desativar sons"><i data-lucide="volume-2" style="width:18px;height:18px;"></i></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="loadingView" class="loading">Carregando 12.346 questões...</div>
+
+    <!-- Home View -->
+    <section id="homeView" class="hidden">
+      <div class="hero">
+        <h1>Escolha suas matérias</h1>
+        <p>As questões respondidas ficam salvas e não repetem — a menos que você habilite abaixo!</p>
+      </div>
+
+      <div class="controls-card">
+        <label class="toggle-wrap">
+          <input type="checkbox" id="chkIncludeAnswered" class="hidden" />
+          <span class="toggle"></span>
+          <span>Incluir questões já respondidas</span>
+        </label>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-blue" id="btnNotebook" style="padding:10px 14px; font-size:0.85rem;"><i data-lucide="book-open" style="width:16px;height:16px;"></i> Caderno de Revisão</button>
+          <button class="btn btn-outline" id="btnSelectAll" style="padding:10px 14px; font-size:0.85rem;">Selecionar todas</button>
+          <button class="btn btn-outline" id="btnResetProgress" style="padding:10px 14px; font-size:0.85rem; color:var(--red-dark);">Zerar progresso</button>
+        </div>
+      </div>
+
+      <div class="disciplines-grid" id="disciplinesGrid"></div>
+
+      <div class="controls-card" style="flex-direction:column; align-items:flex-start;">
+        <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px;">Filtrar por Área (opcional):</div>
+        <div id="areasRow" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      </div>
+
+      <div style="text-align:center;">
+        <button class="btn btn-green" id="btnStart" style="min-width:260px; font-size:1.15rem;">
+          Começar Prática (<span id="availableCount">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="quizView" class="hidden">
+      <div class="quiz-header">
+        <button class="btn-icon" id="btnExitQuiz" title="Sair da sessão"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgress" style="width:0%"></div>
+        </div>
+        <span id="quizCounter" style="font-weight:800; color:var(--muted); min-width:60px; text-align:right;">0 / 0</span>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="badges-row" id="badgesRow"></div>
+        <div class="q-title" id="qTitle"></div>
+        <div class="q-desc" id="qDesc"></div>
+
+        <div class="answer-grid">
+          <button class="ans-btn" id="btnTrue" data-val="1"><i data-lucide="check" style="width:20px;height:20px;color:var(--green);"></i> Certo (1)</button>
+          <button class="ans-btn" id="btnFalse" data-val="0"><i data-lucide="x" style="width:20px;height:20px;color:var(--red);"></i> Errado (2)</button>
+        </div>
+        <div style="margin-top:14px; text-align:right;">
+          <button class="btn btn-outline" id="btnSkip" style="padding:10px 18px; font-size:0.85rem;"><i data-lucide="skip-forward" style="width:16px;height:16px;"></i> Pular (P)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notebook View -->
+    <section id="notebookView" class="hidden">
+      <div class="controls-card" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="btn btn-outline" id="btnBackFromNotebook" style="padding:8px 14px; font-size:0.85rem;"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Voltar</button>
+          <h2 style="margin:0; font-size:1.25rem; font-weight:900;">Caderno de Revisão</h2>
+        </div>
+        <button class="btn btn-green" id="btnDownloadMd" style="padding:8px 14px; font-size:0.85rem;"><i data-lucide="download" style="width:16px;height:16px;"></i> Baixar .md</button>
+      </div>
+      <div id="notebookContent"></div>
+    </section>
+  </main>
+
+  <div class="feedback-bar" id="feedbackBar">
+    <div class="feedback-inner">
+      <div class="feedback-top">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <button class="btn btn-green" id="btnNext">Continuar</button>
+      </div>
+      <div class="explanation-box" id="explanationBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'questoeslingo_progress_v1';
+    let disciplines = [];
+    let questions = [];
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); // { [id]: { status: 'correct'|'wrong', count: number } }
+    let selectedDiscs = new Set();
+    let selectedAreas = new Set();
+    let allAreas = [];
+    let soundEnabled = true;
+    let streak = 0;
+
+    let sessionPool = [];
+    let currentIndex = 0;
+    let answeredCurrent = false;
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(type) {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.setValueAtTime(165, now + 0.1);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      updateTopStats();
+    }
+
+    function updateTopStats() {
+      let c = 0, w = 0;
+      Object.values(progress).forEach(p => {
+        if (p.status === 'correct') c++;
+        else if (p.status === 'wrong') w++;
+      });
+      document.getElementById('statCorrect').textContent = c;
+      document.getElementById('statWrong').textContent = w;
+      document.getElementById('statStreak').textContent = streak;
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getFilteredPool() {
+      const includeAnswered = document.getElementById('chkIncludeAnswered').checked;
+      return questions.filter(q => {
+        if (!selectedDiscs.has(q.discipline_id)) return false;
+        if (selectedAreas.size > 0 && !selectedAreas.has(q.area)) return false;
+        if (!includeAnswered && progress[q.id]) return false;
+        return true;
+      });
+    }
+
+    function renderAreas() {
+      const row = document.getElementById('areasRow');
+      row.innerHTML = '';
+      allAreas.forEach(area => {
+        const btn = document.createElement('button');
+        const active = selectedAreas.has(area);
+        btn.className = 'btn ' + (active ? 'btn-blue' : 'btn-outline');
+        btn.style.cssText = 'padding:8px 14px; font-size:0.8rem; text-transform:none;';
+        btn.textContent = area;
+        btn.onclick = () => {
+          if (selectedAreas.has(area)) selectedAreas.delete(area);
+          else selectedAreas.add(area);
+          renderAreas();
+          renderDisciplines();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function renderDisciplines() {
+      const grid = document.getElementById('disciplinesGrid');
+      grid.innerHTML = '';
+      disciplines.forEach(d => {
+        const total = questions.filter(q => q.discipline_id === d.id).length;
+        const answered = questions.filter(q => q.discipline_id === d.id && progress[q.id]).length;
+        const pct = total ? Math.round((answered / total) * 100) : 0;
+
+        const card = document.createElement('div');
+        card.className = 'disc-card' + (selectedDiscs.has(d.id) ? ' selected' : '');
+        card.innerHTML = `
+          <div class="disc-title">${d.name}</div>
+          <div>
+            <div class="disc-meta">
+              <span>${answered} / ${total} respondidas</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="disc-progress" style="margin-top:6px;">
+              <div class="disc-progress-bar" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+        card.onclick = () => {
+          if (selectedDiscs.has(d.id)) selectedDiscs.delete(d.id);
+          else selectedDiscs.add(d.id);
+          renderDisciplines();
+        };
+        grid.appendChild(card);
+      });
+
+      const count = getFilteredPool().length;
+      document.getElementById('availableCount').textContent = count;
+      document.getElementById('btnStart').disabled = count === 0;
+    }
+
+    function showHome() {
+      document.getElementById('feedbackBar').classList.remove('show');
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('notebookView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      renderDisciplines();
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function showNotebook() {
+      document.getElementById('feedbackBar').classList.remove('show');
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('notebookView').classList.remove('hidden');
+
+      const wrongQs = questions.filter(q => progress[q.id]?.status === 'wrong');
+      const container = document.getElementById('notebookContent');
+      if (!wrongQs.length) {
+        container.innerHTML = '<div class="question-card" style="text-align:center; color:var(--muted); font-weight:700;">Nenhum ponto de revisão ainda. Continue praticando!</div>';
+        return;
+      }
+
+      const byDisc = {};
+      wrongQs.forEach(q => {
+        if (!byDisc[q.discipline_id]) byDisc[q.discipline_id] = [];
+        byDisc[q.discipline_id].push(q);
+      });
+
+      let html = '';
+      Object.keys(byDisc).forEach(did => {
+        const disc = disciplines.find(d => d.id == did);
+        html += `<h3 style="margin:24px 0 12px; font-size:1.2rem; font-weight:900; color:var(--blue-dark);">${disc ? disc.name : 'Geral'} (${byDisc[did].length})</h3>`;
+        byDisc[did].forEach(q => {
+          html += `
+            <div class="question-card" style="margin-bottom:14px; padding:18px 22px;">
+              <div class="q-title" style="color:var(--blue-dark); margin-bottom:8px;">${q.title}</div>
+              <div class="q-desc" style="font-size:1rem; margin-bottom:12px;">${q.description}</div>
+              <div class="explanation-box" style="background:var(--bg); border-left:4px solid var(--green);">${q.explanation || ''}</div>
+            </div>
+          `;
+        });
+      });
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    function downloadNotebookMd() {
+      const wrongQs = questions.filter(q => progress[q.id]?.status === 'wrong');
+      if (!wrongQs.length) return alert('Nenhum ponto de revisão para exportar.');
+      const byDisc = {};
+      wrongQs.forEach(q => {
+        if (!byDisc[q.discipline_id]) byDisc[q.discipline_id] = [];
+        byDisc[q.discipline_id].push(q);
+      });
+      let md = `<!--
+INSTRUÇÃO PARA IA:
+Transforme as questões abaixo em um material de estudo didático em Markdown, agrupado por matéria.
+Regras:
+- NÃO mencione "você errou", "questão", "gabarito: falso/verdadeiro" ou número de questão.
+- Converta cada ponto em uma explicação direta, clara e correta da regra jurídica (corrigindo afirmações falsas para a forma verdadeira).
+- Use tópicos, negrito em palavras-chave, citações de artigos e tabelas comparativas quando fizer sentido.
+-->\n\n# Caderno de Revisão\n\n`;
+      Object.keys(byDisc).forEach(did => {
+        const disc = disciplines.find(d => d.id == did);
+        md += `## ${disc ? disc.name : 'Geral'}\n\n`;
+        byDisc[did].forEach(q => {
+          md += `### ${q.title}\n\n`;
+          md += `${stripHtml(q.description)}\n\n`;
+          if (q.explanation) md += `> ${stripHtml(q.explanation)}\n\n`;
+          md += `---\n\n`;
+        });
+      });
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'caderno-de-revisao.md';
+      a.click();
+    }
+
+    function startQuiz() {
+      sessionPool = shuffle(getFilteredPool());
+      if (!sessionPool.length) return;
+      currentIndex = 0;
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      document.getElementById('feedbackBar').classList.remove('show', 'is-correct', 'is-wrong');
+      const btnTrue = document.getElementById('btnTrue');
+      const btnFalse = document.getElementById('btnFalse');
+      btnTrue.disabled = false;
+      btnFalse.disabled = false;
+      btnTrue.className = 'ans-btn';
+      btnFalse.className = 'ans-btn';
+      document.getElementById('btnSkip').classList.remove('hidden');
+
+      const q = sessionPool[currentIndex];
+      const disc = disciplines.find(d => d.id === q.discipline_id);
+
+      document.getElementById('quizCounter').textContent = `${currentIndex + 1} / ${sessionPool.length}`;
+      document.getElementById('quizProgress').style.width = `${((currentIndex) / sessionPool.length) * 100}%`;
+
+      const badges = document.getElementById('badgesRow');
+      badges.innerHTML = `<span class="badge">${disc ? disc.name : 'Geral'}</span>`;
+      if (q.area) {
+        badges.innerHTML += `<span class="badge" style="background:#f3e8ff;color:#6b21a8;">${q.area}</span>`;
+      }
+      const prev = progress[q.id];
+      if (prev) {
+        if (prev.status === 'correct') {
+          badges.innerHTML += `<span class="badge prev-correct">✓ Já respondida (Acertou antes)</span>`;
+        } else {
+          badges.innerHTML += `<span class="badge prev-wrong">✗ Já respondida (Errou antes)</span>`;
+        }
+      }
+
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qDesc').innerHTML = q.description;
+    }
+
+    function handleAnswer(val) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const q = sessionPool[currentIndex];
+      const isCorrect = Number(val) === Number(q.isTrue);
+
+      const btnTrue = document.getElementById('btnTrue');
+      const btnFalse = document.getElementById('btnFalse');
+      btnTrue.disabled = true;
+      btnFalse.disabled = true;
+      document.getElementById('btnSkip').classList.add('hidden');
+
+      const chosenBtn = val === 1 ? btnTrue : btnFalse;
+      chosenBtn.classList.add(isCorrect ? 'chosen-correct' : 'chosen-wrong');
+
+      if (isCorrect) {
+        streak++;
+        playTone('correct');
+      } else {
+        streak = 0;
+        playTone('wrong');
+      }
+
+      const prevCount = progress[q.id]?.count || 0;
+      progress[q.id] = { status: isCorrect ? 'correct' : 'wrong', count: prevCount + 1 };
+      saveProgress();
+
+      const bar = document.getElementById('feedbackBar');
+      bar.classList.remove('is-correct', 'is-wrong');
+      bar.classList.add(isCorrect ? 'is-correct' : 'is-wrong', 'show');
+
+      document.getElementById('feedbackTitle').innerHTML = isCorrect
+        ? '<i data-lucide="party-popper" style="width:24px;height:24px;"></i> Mandou bem! Resposta certa!'
+        : `<i data-lucide="alert-circle" style="width:24px;height:24px;"></i> Ops! O gabarito é: ${q.isTrue === 1 ? 'Certo' : 'Errado'}`;
+      lucide.createIcons();
+      document.getElementById('explanationBox').innerHTML = q.explanation || 'Sem comentário cadastrado.';
+
+      const nextBtn = document.getElementById('btnNext');
+      nextBtn.className = isCorrect ? 'btn btn-green' : 'btn btn-red';
+      nextBtn.textContent = currentIndex + 1 < sessionPool.length ? 'Continuar' : 'Finalizar';
+    }
+
+    function nextQuestion() {
+      if (currentIndex + 1 < sessionPool.length) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        alert('🎉 Parabéns! Você concluiu todas as questões desta sessão!');
+        showHome();
+      }
+    }
+
+    // Events
+    document.getElementById('btnStart').onclick = startQuiz;
+    document.getElementById('btnHome').onclick = showHome;
+    document.getElementById('btnExitQuiz').onclick = showHome;
+    document.getElementById('btnNotebook').onclick = showNotebook;
+    document.getElementById('btnBackFromNotebook').onclick = showHome;
+    document.getElementById('btnDownloadMd').onclick = downloadNotebookMd;
+    document.getElementById('btnTrue').onclick = () => handleAnswer(1);
+    document.getElementById('btnFalse').onclick = () => handleAnswer(0);
+    document.getElementById('btnSkip').onclick = nextQuestion;
+    document.getElementById('btnNext').onclick = nextQuestion;
+    document.getElementById('chkIncludeAnswered').onchange = renderDisciplines;
+
+    document.getElementById('btnSelectAll').onclick = () => {
+      if (selectedDiscs.size === disciplines.length) selectedDiscs.clear();
+      else disciplines.forEach(d => selectedDiscs.add(d.id));
+      renderDisciplines();
+    };
+
+    document.getElementById('btnResetProgress').onclick = () => {
+      if (confirm('Tem certeza que deseja zerar todo o seu progresso salvo?')) {
+        progress = {};
+        streak = 0;
+        saveProgress();
+        renderDisciplines();
+      }
+    };
+
+    document.getElementById('btnSound').onclick = (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.innerHTML = `<i data-lucide="${soundEnabled ? 'volume-2' : 'volume-x'}" style="width:18px;height:18px;"></i>`;
+      lucide.createIcons();
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('quizView').classList.contains('hidden')) return;
+      if (!answeredCurrent) {
+        if (e.key === '1' || e.key.toLowerCase() === 'c') handleAnswer(1);
+        if (e.key === '2' || e.key.toLowerCase() === 'e') handleAnswer(0);
+        if (e.key.toLowerCase() === 'p') nextQuestion();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    async function init() {
+      try {
+        const [dRes, qRes] = await Promise.all([
+          fetch('./my_disciplines.json'),
+          fetch('./response.json')
+        ]);
+        disciplines = await dRes.json();
+        questions = await qRes.json();
+        allAreas = [...new Set(questions.map(q => q.area).filter(Boolean))].sort();
+        renderAreas();
+        updateTopStats();
+        document.getElementById('loadingView').classList.add('hidden');
+        showHome();
+      } catch (err) {
+        document.getElementById('loadingView').innerHTML =
+          'Erro ao carregar os JSONs. Abra este site através de um servidor local (ex.: <code>npx serve</code> ou Live Server).';
+        console.error(err);
+      }
+    }
+    init();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
