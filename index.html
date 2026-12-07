@@ -29,7 +29,7 @@
       --card: #ffffff;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: 'Nunito', system-ui, -apple-system, sans-serif;
@@ -38,6 +38,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     /* Header */
@@ -431,9 +432,25 @@
     }
 
     @media (max-width: 600px) {
-      .answer-grid { grid-template-columns: 1fr; }
-      .stats-bar { gap: 6px; font-size: 0.85rem; }
+      .topbar { padding: 10px 12px; gap: 8px; flex-wrap: wrap; }
+      .brand { font-size: 1.1rem; gap: 8px; }
+      .brand-icon { width: 32px; height: 32px; font-size: 1rem; }
+      .stats-bar { gap: 6px; font-size: 0.8rem; }
       .pill { padding: 4px 8px; }
+      .container { padding: 14px 12px 140px; }
+      .hero h1 { font-size: 1.45rem; }
+      .hero p { font-size: 0.9rem; }
+      .controls-card { padding: 12px 14px; gap: 10px; }
+      .disciplines-grid { grid-template-columns: 1fr; gap: 10px; }
+      #btnStart { width: 100%; min-width: 0 !important; }
+      .question-card { padding: 16px; border-radius: 18px; }
+      .q-desc { font-size: 1rem; line-height: 1.55; margin-bottom: 18px; word-break: break-word; }
+      .answer-grid { grid-template-columns: 1fr; gap: 10px; }
+      .ans-btn { padding: 15px; font-size: 1.05rem; }
+      .feedback-bar { padding: 14px; max-height: 65vh; }
+      .feedback-top { flex-direction: column; align-items: stretch; gap: 10px; }
+      .feedback-title { font-size: 1.1rem; }
+      #btnNext { width: 100%; }
     }
   </style>
 </head>
@@ -468,6 +485,7 @@
           <span>Incluir questões já respondidas</span>
         </label>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline" id="btnAiMode" style="padding:10px 14px; font-size:0.85rem; border-color:var(--purple); color:#7c3aed;"><i data-lucide="sparkles" style="width:16px;height:16px;"></i> Questões por IA</button>
           <button class="btn btn-blue" id="btnNotebook" style="padding:10px 14px; font-size:0.85rem;"><i data-lucide="book-open" style="width:16px;height:16px;"></i> Caderno de Revisão</button>
           <button class="btn btn-outline" id="btnSelectAll" style="padding:10px 14px; font-size:0.85rem;">Selecionar todas</button>
           <button class="btn btn-outline" id="btnResetProgress" style="padding:10px 14px; font-size:0.85rem; color:var(--red-dark);">Zerar progresso</button>
@@ -540,6 +558,14 @@
     const STORAGE_KEY = 'questoeslingo_progress_v1';
     let disciplines = [];
     let questions = [];
+    let aiDisciplines = [
+      { id: 11, name: 'Direito Administrativo (IA)' },
+      { id: 12, name: 'Direito Constitucional (IA)' },
+      { id: 13, name: 'Direito Penal (IA)' },
+      { id: 15, name: 'Legislação Extravagante (IA)' }
+    ];
+    let aiQuestions = [];
+    let aiMode = false;
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); // { [id]: { status: 'correct'|'wrong', count: number } }
     let selectedDiscs = new Set();
     let selectedAreas = new Set();
@@ -605,9 +631,10 @@
 
     function getFilteredPool() {
       const includeAnswered = document.getElementById('chkIncludeAnswered').checked;
-      return questions.filter(q => {
+      const source = aiMode ? aiQuestions : questions;
+      return source.filter(q => {
         if (!selectedDiscs.has(q.discipline_id)) return false;
-        if (selectedAreas.size > 0 && !selectedAreas.has(q.area)) return false;
+        if (!aiMode && selectedAreas.size > 0 && !selectedAreas.has(q.area)) return false;
         if (!includeAnswered && progress[q.id]) return false;
         return true;
       });
@@ -635,9 +662,11 @@
     function renderDisciplines() {
       const grid = document.getElementById('disciplinesGrid');
       grid.innerHTML = '';
-      disciplines.forEach(d => {
-        const total = questions.filter(q => q.discipline_id === d.id).length;
-        const answered = questions.filter(q => q.discipline_id === d.id && progress[q.id]).length;
+      const activeDiscs = aiMode ? aiDisciplines : disciplines;
+      const activeQs = aiMode ? aiQuestions : questions;
+      activeDiscs.forEach(d => {
+        const total = activeQs.filter(q => q.discipline_id === d.id).length;
+        const answered = activeQs.filter(q => q.discipline_id === d.id && progress[q.id]).length;
         const pct = total ? Math.round((answered / total) * 100) : 0;
 
         const card = document.createElement('div');
@@ -669,6 +698,7 @@
 
     function showHome() {
       document.getElementById('feedbackBar').classList.remove('show');
+      document.querySelector('.container').style.paddingBottom = '';
       document.getElementById('quizView').classList.add('hidden');
       document.getElementById('notebookView').classList.add('hidden');
       document.getElementById('homeView').classList.remove('hidden');
@@ -763,6 +793,7 @@ Regras:
     function renderQuestion() {
       answeredCurrent = false;
       document.getElementById('feedbackBar').classList.remove('show', 'is-correct', 'is-wrong');
+      document.querySelector('.container').style.paddingBottom = '';
       const btnTrue = document.getElementById('btnTrue');
       const btnFalse = document.getElementById('btnFalse');
       btnTrue.disabled = false;
@@ -772,7 +803,8 @@ Regras:
       document.getElementById('btnSkip').classList.remove('hidden');
 
       const q = sessionPool[currentIndex];
-      const disc = disciplines.find(d => d.id === q.discipline_id);
+      const activeDiscs = aiMode ? aiDisciplines : disciplines;
+      const disc = activeDiscs.find(d => d.id === q.discipline_id);
 
       document.getElementById('quizCounter').textContent = `${currentIndex + 1} / ${sessionPool.length}`;
       document.getElementById('quizProgress').style.width = `${((currentIndex) / sessionPool.length) * 100}%`;
@@ -835,6 +867,10 @@ Regras:
       const nextBtn = document.getElementById('btnNext');
       nextBtn.className = isCorrect ? 'btn btn-green' : 'btn btn-red';
       nextBtn.textContent = currentIndex + 1 < sessionPool.length ? 'Continuar' : 'Finalizar';
+
+      requestAnimationFrame(() => {
+        document.querySelector('.container').style.paddingBottom = (bar.offsetHeight + 40) + 'px';
+      });
     }
 
     function nextQuestion() {
@@ -861,8 +897,23 @@ Regras:
     document.getElementById('chkIncludeAnswered').onchange = renderDisciplines;
 
     document.getElementById('btnSelectAll').onclick = () => {
-      if (selectedDiscs.size === disciplines.length) selectedDiscs.clear();
-      else disciplines.forEach(d => selectedDiscs.add(d.id));
+      const activeDiscs = aiMode ? aiDisciplines : disciplines;
+      if (selectedDiscs.size === activeDiscs.length) selectedDiscs.clear();
+      else activeDiscs.forEach(d => selectedDiscs.add(d.id));
+      renderDisciplines();
+    };
+
+    document.getElementById('btnAiMode').onclick = (e) => {
+      aiMode = !aiMode;
+      selectedDiscs.clear();
+      const btn = e.currentTarget;
+      if (aiMode) {
+        btn.style.background = 'var(--purple)';
+        btn.style.color = '#fff';
+      } else {
+        btn.style.background = 'var(--card)';
+        btn.style.color = '#7c3aed';
+      }
       renderDisciplines();
     };
 
@@ -896,12 +947,21 @@ Regras:
     // Init
     async function init() {
       try {
-        const [dRes, qRes] = await Promise.all([
+        const [dRes, qRes, adminAiRes, constAiRes, penAiRes, extraAiRes] = await Promise.all([
           fetch('./my_disciplines.json'),
-          fetch('./response.json')
+          fetch('./response.json'),
+          fetch('./admin.json').catch(() => null),
+          fetch('./const.json').catch(() => null),
+          fetch('./pen.json').catch(() => null),
+          fetch('./extra.json').catch(() => null)
         ]);
         disciplines = await dRes.json();
         questions = await qRes.json();
+        const adminAi = adminAiRes && adminAiRes.ok ? await adminAiRes.json() : [];
+        const constAi = constAiRes && constAiRes.ok ? await constAiRes.json() : [];
+        const penAi = penAiRes && penAiRes.ok ? await penAiRes.json() : [];
+        const extraAi = extraAiRes && extraAiRes.ok ? await extraAiRes.json() : [];
+        aiQuestions = [...adminAi, ...constAi, ...penAi, ...extraAi];
         allAreas = [...new Set(questions.map(q => q.area).filter(Boolean))].sort();
         renderAreas();
         updateTopStats();
