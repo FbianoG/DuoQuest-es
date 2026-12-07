@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
     :root {
       --green: #58cc02;
@@ -423,6 +424,119 @@
     }
 
     .hidden { display: none !important; }
+
+    /* Notes & Active Revision */
+    .note-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .note-section-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 0 var(--border);
+    }
+    .note-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bg);
+    }
+    .thermo-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .thermo-green { background: #ebfbee; color: var(--green-dark); border: 1px solid #b2f2bb; }
+    .thermo-yellow { background: #fff9db; color: #b45309; border: 1px solid #ffe066; }
+    .thermo-red { background: #fff5f5; color: var(--red-dark); border: 1px solid #ffc9c9; }
+    .thermo-gray { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+    .note-body { font-size: 0.96rem; line-height: 1.6; overflow-x: auto; }
+    .note-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+    .note-body th, .note-body td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .note-body th { background: var(--bg); font-weight: 800; }
+    .note-body aside { background: #fff9db; border-left: 4px solid var(--gold); padding: 10px 14px; border-radius: 10px; margin: 10px 0; }
+    .weak-point-highlight {
+      background: #fff4e6;
+      border-left: 4px solid #ff9600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 8px 0;
+    }
+    .weak-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #c2410c;
+      background: #ffedd5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .current-question-highlight {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 8px 0;
+    }
+    .current-q-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      background: #bae6fd;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Note Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--card);
+      border-radius: 22px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 22px 12px;
+      border-bottom: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+    .modal-body-scroll {
+      padding: 16px 22px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
     .loading {
       text-align: center;
       padding: 60px 20px;
@@ -486,6 +600,7 @@
         </label>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-outline" id="btnAiMode" style="padding:10px 14px; font-size:0.85rem; border-color:var(--purple); color:#7c3aed;"><i data-lucide="sparkles" style="width:16px;height:16px;"></i> Questões por IA</button>
+          <button class="btn btn-outline" id="btnNotes" style="padding:10px 14px; font-size:0.85rem; border-color:var(--green); color:var(--green-dark);"><i data-lucide="notebook-pen" style="width:16px;height:16px;"></i> Minhas Notas</button>
           <button class="btn btn-blue" id="btnNotebook" style="padding:10px 14px; font-size:0.85rem;"><i data-lucide="book-open" style="width:16px;height:16px;"></i> Caderno de Revisão</button>
           <button class="btn btn-outline" id="btnSelectAll" style="padding:10px 14px; font-size:0.85rem;">Selecionar todas</button>
           <button class="btn btn-outline" id="btnResetProgress" style="padding:10px 14px; font-size:0.85rem; color:var(--red-dark);">Zerar progresso</button>
@@ -531,6 +646,23 @@
       </div>
     </section>
 
+    <!-- Notes View -->
+    <section id="notesView" class="hidden">
+      <div class="controls-card" style="margin-bottom:16px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="btn btn-outline" id="btnBackFromNotes" style="padding:8px 14px; font-size:0.85rem;"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Voltar</button>
+          <h2 style="margin:0; font-size:1.25rem; font-weight:900;">Minhas Notas & Revisão Ativa</h2>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;" id="noteSourceFilter">
+          <button class="btn btn-blue" data-src="all" style="padding:7px 12px; font-size:0.8rem; text-transform:none;">Todas</button>
+          <button class="btn btn-outline" data-src="ai" style="padding:7px 12px; font-size:0.8rem; text-transform:none;">Apenas IA</button>
+          <button class="btn btn-outline" data-src="bank" style="padding:7px 12px; font-size:0.8rem; text-transform:none;">Apenas Banco</button>
+        </div>
+      </div>
+      <div class="note-tabs" id="noteTabs"></div>
+      <div id="notesContent"></div>
+    </section>
+
     <!-- Notebook View -->
     <section id="notebookView" class="hidden">
       <div class="controls-card" style="margin-bottom:20px;">
@@ -551,6 +683,22 @@
         <button class="btn btn-green" id="btnNext">Continuar</button>
       </div>
       <div class="explanation-box" id="explanationBox"></div>
+      <div id="noteShortcutWrap" class="hidden" style="margin-top:4px;">
+        <button class="btn btn-outline" id="btnViewInNote" style="padding:8px 14px; font-size:0.85rem; border-color:var(--blue); color:var(--blue-dark);">
+          <i data-lucide="book-open-check" style="width:16px;height:16px;"></i> <span id="btnViewInNoteLabel">Ver na minha nota</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note Modal -->
+  <div class="modal-backdrop hidden" id="noteModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="noteModalTitle" style="margin:0; font-size:1.15rem; font-weight:900; color:var(--blue-dark);"></h3>
+        <button class="btn-icon" id="btnCloseNoteModal"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+      </div>
+      <div class="note-body modal-body-scroll" id="noteModalBody"></div>
     </div>
   </div>
 
@@ -566,6 +714,18 @@
     ];
     let aiQuestions = [];
     let aiMode = false;
+    let noteFiles = [
+      { file: 'admin.md', label: 'Direito Administrativo', discIds: [11] },
+      { file: 'cons.md', label: 'Constitucional', discIds: [3, 12] },
+      { file: 'pen.md', label: 'Direito Penal', discIds: [2, 13, 1] },
+      { file: 'extra.md', label: 'Leg. Extravagante', discIds: [15, 4, 5, 6, 7, 10] },
+      { file: 'gm.md', label: 'Guardas Municipais', discIds: [8, 15] },
+      { file: 'susp.md', label: 'SUSP', discIds: [9] }
+    ];
+    let noteSections = [];
+    let activeNoteFile = 'admin.md';
+    let noteSource = 'all'; // 'all' | 'ai' | 'bank'
+    let currentMatchedSection = null;
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); // { [id]: { status: 'correct'|'wrong', count: number } }
     let selectedDiscs = new Set();
     let selectedAreas = new Set();
@@ -578,9 +738,27 @@
     let answeredCurrent = false;
 
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playTone(type) {
+    function unlockAudio() {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      try {
+        const buf = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      } catch (_) {}
+    }
+    ['touchstart', 'mousedown', 'keydown'].forEach(evt => {
+      document.addEventListener(evt, unlockAudio, { once: true, passive: true });
+    });
+
+    async function playTone(type) {
       if (!soundEnabled) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') {
+        try { await audioCtx.resume(); } catch (_) {}
+      }
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -701,8 +879,202 @@
       document.querySelector('.container').style.paddingBottom = '';
       document.getElementById('quizView').classList.add('hidden');
       document.getElementById('notebookView').classList.add('hidden');
+      document.getElementById('notesView').classList.add('hidden');
       document.getElementById('homeView').classList.remove('hidden');
       renderDisciplines();
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    const STOPWORDS = new Set(['de','da','do','dos','das','e','ou','em','no','na','nos','nas','a','o','as','os','para','por','com','que','art','arts','lei','decreto','tema','stf','stj','gerado','ia','simulado','sobre','direito','parte','geral']);
+
+    function getKeywords(str) {
+      return normalizeText(str).split(' ').filter(w => w.length >= 3 && !STOPWORDS.has(w));
+    }
+
+    function parseMarkdownSections(fileObj, mdText) {
+      const lines = mdText.split(/\r?\n/);
+      const sections = [];
+      let current = null;
+      lines.forEach(line => {
+        const m = line.match(/^(#{2,3})\s+(.+)$/);
+        if (m) {
+          if (current) sections.push(current);
+          const heading = m[2].replace(/[*_`]/g, '').trim();
+          current = {
+            id: `${fileObj.file}::${sections.length}`,
+            file: fileObj.file,
+            fileLabel: fileObj.label,
+            discIds: fileObj.discIds,
+            heading,
+            keywords: getKeywords(heading),
+            lines: [line]
+          };
+        } else if (current) {
+          current.lines.push(line);
+        }
+      });
+      if (current) sections.push(current);
+      return sections.filter(s => s.keywords.length > 0 && s.lines.slice(1).some(l => l.trim().length > 0));
+    }
+
+    function getAllPoolQuestions() {
+      if (noteSource === 'ai') return [...aiQuestions];
+      if (noteSource === 'bank') return [...questions];
+      const map = new Map();
+      [...questions, ...aiQuestions].forEach(q => map.set(q.id, q));
+      return [...map.values()];
+    }
+
+    function scoreMatch(q, sec) {
+      if (!sec.discIds.includes(q.discipline_id)) return 0;
+      const qNorm = normalizeText(q.title + ' ' + stripHtml(q.description).slice(0, 140));
+      let hits = 0;
+      sec.keywords.forEach(kw => {
+        if (qNorm.includes(kw)) hits++;
+      });
+      if (hits === 0) return 0;
+      const titleNorm = normalizeText(q.title);
+      sec.keywords.forEach(kw => {
+        if (titleNorm.includes(kw)) hits += 1.5;
+      });
+      return hits / Math.sqrt(sec.keywords.length);
+    }
+
+    function findMatchingNoteSection(q) {
+      if (q.note_file && q.note_heading) {
+        const exact = noteSections.find(s => s.file === q.note_file && s.heading === q.note_heading);
+        if (exact) return exact;
+      }
+      let best = null;
+      let bestScore = 0;
+      noteSections.forEach(sec => {
+        const sc = scoreMatch(q, sec);
+        if (sc > bestScore) {
+          bestScore = sc;
+          best = sec;
+        }
+      });
+      return bestScore >= 2.2 ? best : null;
+    }
+
+    function getQuestionsForSection(sec) {
+      return getAllPoolQuestions().filter(q => {
+        if (q.note_file && q.note_heading) {
+          return q.note_file === sec.file && q.note_heading === sec.heading;
+        }
+        return scoreMatch(q, sec) >= 2.2;
+      });
+    }
+
+    function renderNoteBodyWithWeakPoints(sec, linkedQs) {
+      const rawHtml = typeof marked !== 'undefined' ? marked.parse(sec.lines.join('\n')) : sec.lines.join('<br>');
+      const wrongQs = linkedQs.filter(q => progress[q.id]?.status === 'wrong');
+      if (wrongQs.length === 0) return rawHtml;
+
+      const wrongKeywords = new Map();
+      wrongQs.forEach(q => {
+        getKeywords(q.title + ' ' + stripHtml(q.description)).forEach(kw => {
+          wrongKeywords.set(kw, (wrongKeywords.get(kw) || 0) + 1);
+        });
+      });
+
+      const container = document.createElement('div');
+      container.innerHTML = rawHtml;
+      const blocks = container.querySelectorAll('p, li');
+      blocks.forEach(el => {
+        const textNorm = normalizeText(el.textContent);
+        let errWeight = 0;
+        wrongKeywords.forEach((cnt, kw) => {
+          if (cnt >= 1 && textNorm.includes(kw)) errWeight += cnt;
+        });
+        if (errWeight >= 2 && el.textContent.trim().length > 20 && !el.querySelector('p, li')) {
+          el.classList.add('weak-point-highlight');
+          const tag = document.createElement('span');
+          tag.className = 'weak-tag';
+          tag.textContent = '⚠️ Ponto de atenção';
+          el.prepend(tag);
+        }
+      });
+      return container.innerHTML;
+    }
+
+    function showNotes() {
+      document.getElementById('feedbackBar').classList.remove('show');
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('notebookView').classList.add('hidden');
+      document.getElementById('notesView').classList.remove('hidden');
+
+      const tabs = document.getElementById('noteTabs');
+      tabs.innerHTML = '';
+      noteFiles.forEach(nf => {
+        const btn = document.createElement('button');
+        btn.className = 'btn ' + (activeNoteFile === nf.file ? 'btn-green' : 'btn-outline');
+        btn.style.cssText = 'padding:8px 14px; font-size:0.82rem; text-transform:none;';
+        btn.textContent = nf.label;
+        btn.onclick = () => { activeNoteFile = nf.file; showNotes(); };
+        tabs.appendChild(btn);
+      });
+
+      const content = document.getElementById('notesContent');
+      const secs = noteSections.filter(s => s.file === activeNoteFile);
+      if (!secs.length) {
+        content.innerHTML = '<div class="question-card" style="text-align:center;color:var(--muted);font-weight:700;">Nenhuma seção encontrada nesta nota.</div>';
+        return;
+      }
+
+      content.innerHTML = '';
+      secs.forEach(sec => {
+        const linkedQs = getQuestionsForSection(sec);
+        let answered = 0, correct = 0;
+        linkedQs.forEach(q => {
+          const p = progress[q.id];
+          if (p) {
+            answered++;
+            if (p.status === 'correct') correct++;
+          }
+        });
+        const pct = answered ? Math.round((correct / answered) * 100) : null;
+        let thermoClass = 'thermo-gray', thermoText = 'Sem respostas ainda';
+        if (pct !== null) {
+          thermoText = `${pct}% de acerto (${correct}/${answered})`;
+          thermoClass = pct >= 75 ? 'thermo-green' : (pct >= 50 ? 'thermo-yellow' : 'thermo-red');
+        }
+
+        const card = document.createElement('div');
+        card.className = 'note-section-card';
+        card.innerHTML = `
+          <div class="note-section-header">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <strong style="font-size:1.05rem;">${sec.heading}</strong>
+              <span class="thermo-badge ${thermoClass}">${thermoText}</span>
+            </div>
+            <button class="btn btn-blue btn-practice-topic" style="padding:7px 14px; font-size:0.8rem;" ${linkedQs.length ? '' : 'disabled'}>
+              <i data-lucide="play" style="width:14px;height:14px;"></i> Praticar este tópico (${linkedQs.length})
+            </button>
+          </div>
+          <div class="note-body">${renderNoteBodyWithWeakPoints(sec, linkedQs)}</div>
+        `;
+        card.querySelector('.btn-practice-topic').onclick = () => {
+          if (!linkedQs.length) return;
+          sessionPool = shuffle([...linkedQs]).slice(0, 15);
+          currentIndex = 0;
+          document.getElementById('notesView').classList.add('hidden');
+          document.getElementById('quizView').classList.remove('hidden');
+          renderQuestion();
+        };
+        content.appendChild(card);
+      });
+      lucide.createIcons();
     }
 
     function stripHtml(html) {
@@ -868,6 +1240,16 @@ Regras:
       nextBtn.className = isCorrect ? 'btn btn-green' : 'btn btn-red';
       nextBtn.textContent = currentIndex + 1 < sessionPool.length ? 'Continuar' : 'Finalizar';
 
+      currentMatchedSection = findMatchingNoteSection(q);
+      const shortcutWrap = document.getElementById('noteShortcutWrap');
+      if (currentMatchedSection) {
+        document.getElementById('btnViewInNoteLabel').textContent = `Ver na minha nota: ${currentMatchedSection.heading}`;
+        shortcutWrap.classList.remove('hidden');
+      } else {
+        shortcutWrap.classList.add('hidden');
+      }
+      lucide.createIcons();
+
       requestAnimationFrame(() => {
         document.querySelector('.container').style.paddingBottom = (bar.offsetHeight + 40) + 'px';
       });
@@ -888,7 +1270,30 @@ Regras:
     document.getElementById('btnHome').onclick = showHome;
     document.getElementById('btnExitQuiz').onclick = showHome;
     document.getElementById('btnNotebook').onclick = showNotebook;
+    document.getElementById('btnNotes').onclick = showNotes;
+    document.querySelectorAll('#noteSourceFilter button').forEach(btn => {
+      btn.onclick = () => {
+        noteSource = btn.dataset.src;
+        document.querySelectorAll('#noteSourceFilter button').forEach(b => {
+          b.className = 'btn ' + (b.dataset.src === noteSource ? 'btn-blue' : 'btn-outline');
+        });
+        showNotes();
+      };
+    });
+    document.getElementById('btnBackFromNotes').onclick = showHome;
     document.getElementById('btnBackFromNotebook').onclick = showHome;
+    document.getElementById('btnViewInNote').onclick = () => {
+      if (!currentMatchedSection) return;
+      const linkedQs = getQuestionsForSection(currentMatchedSection);
+      const modalBody = document.getElementById('noteModalBody');
+      document.getElementById('noteModalTitle').textContent = `${currentMatchedSection.fileLabel} — ${currentMatchedSection.heading}`;
+      modalBody.innerHTML = renderNoteBodyWithWeakPoints(currentMatchedSection, linkedQs);
+      document.getElementById('noteModal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+    document.getElementById('btnCloseNoteModal').onclick = () => {
+      document.getElementById('noteModal').classList.add('hidden');
+    };
     document.getElementById('btnDownloadMd').onclick = downloadNotebookMd;
     document.getElementById('btnTrue').onclick = () => handleAnswer(1);
     document.getElementById('btnFalse').onclick = () => handleAnswer(0);
@@ -947,13 +1352,14 @@ Regras:
     // Init
     async function init() {
       try {
-        const [dRes, qRes, adminAiRes, constAiRes, penAiRes, extraAiRes] = await Promise.all([
+        const [dRes, qRes, adminAiRes, constAiRes, penAiRes, extraAiRes, ...mdResList] = await Promise.all([
           fetch('./my_disciplines.json'),
           fetch('./response.json'),
           fetch('./admin.json').catch(() => null),
           fetch('./const.json').catch(() => null),
           fetch('./pen.json').catch(() => null),
-          fetch('./extra.json').catch(() => null)
+          fetch('./extra.json').catch(() => null),
+          ...noteFiles.map(nf => fetch('./' + nf.file).catch(() => null))
         ]);
         disciplines = await dRes.json();
         questions = await qRes.json();
@@ -962,6 +1368,11 @@ Regras:
         const penAi = penAiRes && penAiRes.ok ? await penAiRes.json() : [];
         const extraAi = extraAiRes && extraAiRes.ok ? await extraAiRes.json() : [];
         aiQuestions = [...adminAi, ...constAi, ...penAi, ...extraAi];
+        const mdTexts = await Promise.all(mdResList.map(r => r && r.ok ? r.text() : ''));
+        noteSections = [];
+        noteFiles.forEach((nf, idx) => {
+          if (mdTexts[idx]) noteSections.push(...parseMarkdownSections(nf, mdTexts[idx]));
+        });
         allAreas = [...new Set(questions.map(q => q.area).filter(Boolean))].sort();
         renderAreas();
         updateTopStats();
