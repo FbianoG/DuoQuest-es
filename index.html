@@ -373,6 +373,50 @@
       color: var(--red-dark);
       box-shadow: 0 4px 0 var(--red);
     }
+    .mc-answer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .mc-btn {
+      justify-content: flex-start;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      align-items: flex-start;
+    }
+    .mc-label {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .ans-btn.chosen-correct .mc-label {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .ans-btn.chosen-wrong .mc-label {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .mc-opt-body {
+      flex: 1;
+      line-height: 1.5;
+    }
+    .mc-opt-body p { margin: 0; }
 
     /* Bottom Feedback Banner */
     .feedback-bar {
@@ -600,6 +644,7 @@
         </label>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-outline" id="btnAiMode" style="padding:10px 14px; font-size:0.85rem; border-color:var(--purple); color:#7c3aed;"><i data-lucide="sparkles" style="width:16px;height:16px;"></i> Questões por IA</button>
+          <button class="btn btn-outline" id="btnGranMode" style="padding:10px 14px; font-size:0.85rem; border-color:var(--blue); color:var(--blue-dark);"><i data-lucide="graduation-cap" style="width:16px;height:16px;"></i> GranCursos</button>
           <button class="btn btn-outline" id="btnNotes" style="padding:10px 14px; font-size:0.85rem; border-color:var(--green); color:var(--green-dark);"><i data-lucide="notebook-pen" style="width:16px;height:16px;"></i> Minhas Notas</button>
           <button class="btn btn-blue" id="btnNotebook" style="padding:10px 14px; font-size:0.85rem;"><i data-lucide="book-open" style="width:16px;height:16px;"></i> Caderno de Revisão</button>
           <button class="btn btn-outline" id="btnSelectAll" style="padding:10px 14px; font-size:0.85rem;">Selecionar todas</button>
@@ -609,9 +654,12 @@
 
       <div class="disciplines-grid" id="disciplinesGrid"></div>
 
-      <div class="controls-card" style="flex-direction:column; align-items:flex-start;">
-        <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px;">Filtrar por Área (opcional):</div>
-        <div id="areasRow" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      <div class="controls-card" id="areasCard" style="flex-direction:column; align-items:flex-start;">
+        <div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
+          <div style="font-weight:800; font-size:0.95rem;">Filtrar por Área / Assunto (opcional):</div>
+          <input type="search" id="areaSearchInput" placeholder="Buscar assunto..." class="hidden" style="padding:6px 12px; border:2px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.85rem; min-width:220px;" />
+        </div>
+        <div id="areasRow" style="display:flex; flex-wrap:wrap; gap:8px; max-height:190px; overflow-y:auto; width:100%;"></div>
       </div>
 
       <div style="text-align:center;">
@@ -636,10 +684,11 @@
         <div class="q-title" id="qTitle"></div>
         <div class="q-desc" id="qDesc"></div>
 
-        <div class="answer-grid">
+        <div class="answer-grid" id="tfAnswerGrid">
           <button class="ans-btn" id="btnTrue" data-val="1"><i data-lucide="check" style="width:20px;height:20px;color:var(--green);"></i> Certo (1)</button>
           <button class="ans-btn" id="btnFalse" data-val="0"><i data-lucide="x" style="width:20px;height:20px;color:var(--red);"></i> Errado (2)</button>
         </div>
+        <div class="mc-answer-list hidden" id="mcAnswerList"></div>
         <div style="margin-top:14px; text-align:right;">
           <button class="btn btn-outline" id="btnSkip" style="padding:10px 18px; font-size:0.85rem;"><i data-lucide="skip-forward" style="width:16px;height:16px;"></i> Pular (P)</button>
         </div>
@@ -656,6 +705,7 @@
         <div style="display:flex; gap:6px; flex-wrap:wrap;" id="noteSourceFilter">
           <button class="btn btn-blue" data-src="all" style="padding:7px 12px; font-size:0.8rem; text-transform:none;">Todas</button>
           <button class="btn btn-outline" data-src="ai" style="padding:7px 12px; font-size:0.8rem; text-transform:none;">Apenas IA</button>
+          <button class="btn btn-outline" data-src="gran" style="padding:7px 12px; font-size:0.8rem; text-transform:none;">Apenas Gran</button>
           <button class="btn btn-outline" data-src="bank" style="padding:7px 12px; font-size:0.8rem; text-transform:none;">Apenas Banco</button>
         </div>
       </div>
@@ -713,7 +763,10 @@
       { id: 15, name: 'Legislação Extravagante (IA)' }
     ];
     let aiQuestions = [];
-    let aiMode = false;
+    let granDisciplines = [];
+    let granQuestions = [];
+    let questionSource = 'bank'; // 'bank' | 'ai' | 'gran'
+    let areaSearchTerm = '';
     let noteFiles = [
       { file: 'admin.md', label: 'Direito Administrativo', discIds: [11] },
       { file: 'cons.md', label: 'Constitucional', discIds: [3, 12] },
@@ -807,21 +860,50 @@
       return arr;
     }
 
+    function getActiveDisciplines() {
+      if (questionSource === 'ai') return aiDisciplines;
+      if (questionSource === 'gran') return granDisciplines;
+      return disciplines;
+    }
+
+    function getActiveQuestions() {
+      if (questionSource === 'ai') return aiQuestions;
+      if (questionSource === 'gran') return granQuestions;
+      return questions;
+    }
+
     function getFilteredPool() {
       const includeAnswered = document.getElementById('chkIncludeAnswered').checked;
-      const source = aiMode ? aiQuestions : questions;
+      const source = getActiveQuestions();
       return source.filter(q => {
         if (!selectedDiscs.has(q.discipline_id)) return false;
-        if (!aiMode && selectedAreas.size > 0 && !selectedAreas.has(q.area)) return false;
+        if (questionSource !== 'ai' && selectedAreas.size > 0 && !selectedAreas.has(q.area)) return false;
         if (!includeAnswered && progress[q.id]) return false;
         return true;
       });
     }
 
+    function updateAreasList() {
+      const qs = getActiveQuestions();
+      allAreas = questionSource === 'ai'
+        ? []
+        : [...new Set(qs.map(q => q.area).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      areaSearchTerm = '';
+      const searchInput = document.getElementById('areaSearchInput');
+      searchInput.value = '';
+      searchInput.classList.toggle('hidden', allAreas.length <= 20);
+      document.getElementById('areasCard').classList.toggle('hidden', allAreas.length === 0);
+      renderAreas();
+    }
+
     function renderAreas() {
       const row = document.getElementById('areasRow');
       row.innerHTML = '';
-      allAreas.forEach(area => {
+      const normTerm = areaSearchTerm.trim().toLowerCase();
+      const filteredAreas = normTerm
+        ? allAreas.filter(a => a.toLowerCase().includes(normTerm) || selectedAreas.has(a))
+        : allAreas;
+      filteredAreas.forEach(area => {
         const btn = document.createElement('button');
         const active = selectedAreas.has(area);
         btn.className = 'btn ' + (active ? 'btn-blue' : 'btn-outline');
@@ -840,8 +922,8 @@
     function renderDisciplines() {
       const grid = document.getElementById('disciplinesGrid');
       grid.innerHTML = '';
-      const activeDiscs = aiMode ? aiDisciplines : disciplines;
-      const activeQs = aiMode ? aiQuestions : questions;
+      const activeDiscs = getActiveDisciplines();
+      const activeQs = getActiveQuestions();
       activeDiscs.forEach(d => {
         const total = activeQs.filter(q => q.discipline_id === d.id).length;
         const answered = activeQs.filter(q => q.discipline_id === d.id && progress[q.id]).length;
@@ -928,9 +1010,10 @@
 
     function getAllPoolQuestions() {
       if (noteSource === 'ai') return [...aiQuestions];
+      if (noteSource === 'gran') return [...granQuestions];
       if (noteSource === 'bank') return [...questions];
       const map = new Map();
-      [...questions, ...aiQuestions].forEach(q => map.set(q.id, q));
+      [...questions, ...aiQuestions, ...granQuestions].forEach(q => map.set(q.id, q));
       return [...map.values()];
     }
 
@@ -1083,13 +1166,28 @@
       return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
     }
 
+    function getAllKnownQuestions() {
+      const map = new Map();
+      [...questions, ...aiQuestions, ...granQuestions].forEach(q => map.set(q.id, q));
+      return [...map.values()];
+    }
+
+    function getQuestionAnswerSummary(q) {
+      if (q.explanation) return q.explanation;
+      if (q.options && q.options.length) {
+        const correctOpt = q.options.find(o => Number(o.id) === Number(q.correct_option_id));
+        if (correctOpt) return `<p><strong>Gabarito: Letra ${correctOpt.label}</strong> — ${stripHtml(correctOpt.corpo)}</p>`;
+      }
+      return '';
+    }
+
     function showNotebook() {
       document.getElementById('feedbackBar').classList.remove('show');
       document.getElementById('homeView').classList.add('hidden');
       document.getElementById('quizView').classList.add('hidden');
       document.getElementById('notebookView').classList.remove('hidden');
 
-      const wrongQs = questions.filter(q => progress[q.id]?.status === 'wrong');
+      const wrongQs = getAllKnownQuestions().filter(q => progress[q.id]?.status === 'wrong');
       const container = document.getElementById('notebookContent');
       if (!wrongQs.length) {
         container.innerHTML = '<div class="question-card" style="text-align:center; color:var(--muted); font-weight:700;">Nenhum ponto de revisão ainda. Continue praticando!</div>';
@@ -1111,7 +1209,7 @@
             <div class="question-card" style="margin-bottom:14px; padding:18px 22px;">
               <div class="q-title" style="color:var(--blue-dark); margin-bottom:8px;">${q.title}</div>
               <div class="q-desc" style="font-size:1rem; margin-bottom:12px;">${q.description}</div>
-              <div class="explanation-box" style="background:var(--bg); border-left:4px solid var(--green);">${q.explanation || ''}</div>
+              <div class="explanation-box" style="background:var(--bg); border-left:4px solid var(--green);">${getQuestionAnswerSummary(q)}</div>
             </div>
           `;
         });
@@ -1121,7 +1219,7 @@
     }
 
     function downloadNotebookMd() {
-      const wrongQs = questions.filter(q => progress[q.id]?.status === 'wrong');
+      const wrongQs = getAllKnownQuestions().filter(q => progress[q.id]?.status === 'wrong');
       if (!wrongQs.length) return alert('Nenhum ponto de revisão para exportar.');
       const byDisc = {};
       wrongQs.forEach(q => {
@@ -1142,7 +1240,8 @@ Regras:
         byDisc[did].forEach(q => {
           md += `### ${q.title}\n\n`;
           md += `${stripHtml(q.description)}\n\n`;
-          if (q.explanation) md += `> ${stripHtml(q.explanation)}\n\n`;
+          const summary = getQuestionAnswerSummary(q);
+          if (summary) md += `> ${stripHtml(summary)}\n\n`;
           md += `---\n\n`;
         });
       });
@@ -1166,17 +1265,36 @@ Regras:
       answeredCurrent = false;
       document.getElementById('feedbackBar').classList.remove('show', 'is-correct', 'is-wrong');
       document.querySelector('.container').style.paddingBottom = '';
+      const tfGrid = document.getElementById('tfAnswerGrid');
+      const mcList = document.getElementById('mcAnswerList');
       const btnTrue = document.getElementById('btnTrue');
       const btnFalse = document.getElementById('btnFalse');
       btnTrue.disabled = false;
       btnFalse.disabled = false;
       btnTrue.className = 'ans-btn';
       btnFalse.className = 'ans-btn';
+      mcList.innerHTML = '';
       document.getElementById('btnSkip').classList.remove('hidden');
 
       const q = sessionPool[currentIndex];
-      const activeDiscs = aiMode ? aiDisciplines : disciplines;
-      const disc = activeDiscs.find(d => d.id === q.discipline_id);
+      const activeDiscs = getActiveDisciplines();
+      const disc = activeDiscs.find(d => d.id === q.discipline_id) || disciplines.find(d => d.id === q.discipline_id);
+
+      if (q.options && q.options.length > 0) {
+        tfGrid.classList.add('hidden');
+        mcList.classList.remove('hidden');
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'ans-btn mc-btn';
+          btn.dataset.optionId = opt.id;
+          btn.innerHTML = `<span class="mc-label">${opt.label}</span><span class="mc-opt-body">${opt.corpo}</span>`;
+          btn.onclick = () => handleMcAnswer(opt.id);
+          mcList.appendChild(btn);
+        });
+      } else {
+        mcList.classList.add('hidden');
+        tfGrid.classList.remove('hidden');
+      }
 
       document.getElementById('quizCounter').textContent = `${currentIndex + 1} / ${sessionPool.length}`;
       document.getElementById('quizProgress').style.width = `${((currentIndex) / sessionPool.length) * 100}%`;
@@ -1199,21 +1317,7 @@ Regras:
       document.getElementById('qDesc').innerHTML = q.description;
     }
 
-    function handleAnswer(val) {
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-      const q = sessionPool[currentIndex];
-      const isCorrect = Number(val) === Number(q.isTrue);
-
-      const btnTrue = document.getElementById('btnTrue');
-      const btnFalse = document.getElementById('btnFalse');
-      btnTrue.disabled = true;
-      btnFalse.disabled = true;
-      document.getElementById('btnSkip').classList.add('hidden');
-
-      const chosenBtn = val === 1 ? btnTrue : btnFalse;
-      chosenBtn.classList.add(isCorrect ? 'chosen-correct' : 'chosen-wrong');
-
+    function showFeedback(q, isCorrect, wrongTitleText, explanationHtml) {
       if (isCorrect) {
         streak++;
         playTone('correct');
@@ -1232,9 +1336,9 @@ Regras:
 
       document.getElementById('feedbackTitle').innerHTML = isCorrect
         ? '<i data-lucide="party-popper" style="width:24px;height:24px;"></i> Mandou bem! Resposta certa!'
-        : `<i data-lucide="alert-circle" style="width:24px;height:24px;"></i> Ops! O gabarito é: ${q.isTrue === 1 ? 'Certo' : 'Errado'}`;
+        : `<i data-lucide="alert-circle" style="width:24px;height:24px;"></i> ${wrongTitleText}`;
       lucide.createIcons();
-      document.getElementById('explanationBox').innerHTML = q.explanation || 'Sem comentário cadastrado.';
+      document.getElementById('explanationBox').innerHTML = explanationHtml;
 
       const nextBtn = document.getElementById('btnNext');
       nextBtn.className = isCorrect ? 'btn btn-green' : 'btn btn-red';
@@ -1253,6 +1357,59 @@ Regras:
       requestAnimationFrame(() => {
         document.querySelector('.container').style.paddingBottom = (bar.offsetHeight + 40) + 'px';
       });
+    }
+
+    function handleAnswer(val) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const q = sessionPool[currentIndex];
+      const isCorrect = Number(val) === Number(q.isTrue);
+
+      const btnTrue = document.getElementById('btnTrue');
+      const btnFalse = document.getElementById('btnFalse');
+      btnTrue.disabled = true;
+      btnFalse.disabled = true;
+      document.getElementById('btnSkip').classList.add('hidden');
+
+      const chosenBtn = val === 1 ? btnTrue : btnFalse;
+      chosenBtn.classList.add(isCorrect ? 'chosen-correct' : 'chosen-wrong');
+
+      showFeedback(
+        q,
+        isCorrect,
+        `Ops! O gabarito é: ${q.isTrue === 1 ? 'Certo' : 'Errado'}`,
+        q.explanation || 'Sem comentário cadastrado.'
+      );
+    }
+
+    function handleMcAnswer(chosenId) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const q = sessionPool[currentIndex];
+      const isCorrect = Number(chosenId) === Number(q.correct_option_id);
+      const correctOpt = q.options.find(o => Number(o.id) === Number(q.correct_option_id));
+
+      document.getElementById('btnSkip').classList.add('hidden');
+      document.querySelectorAll('#mcAnswerList .mc-btn').forEach(btn => {
+        btn.disabled = true;
+        const optId = Number(btn.dataset.optionId);
+        if (optId === Number(q.correct_option_id)) {
+          btn.classList.add('chosen-correct');
+        } else if (optId === Number(chosenId) && !isCorrect) {
+          btn.classList.add('chosen-wrong');
+        }
+      });
+
+      const explanationHtml = q.explanation || (correctOpt
+        ? `<p style="margin:0;"><strong>Gabarito oficial: Letra ${correctOpt.label}</strong> — ${stripHtml(correctOpt.corpo)}</p>`
+        : 'Sem comentário cadastrado.');
+
+      showFeedback(
+        q,
+        isCorrect,
+        `Ops! O gabarito é: Letra ${correctOpt ? correctOpt.label : '?'}`,
+        explanationHtml
+      );
     }
 
     function nextQuestion() {
@@ -1301,24 +1458,42 @@ Regras:
     document.getElementById('btnNext').onclick = nextQuestion;
     document.getElementById('chkIncludeAnswered').onchange = renderDisciplines;
 
+    document.getElementById('areaSearchInput').oninput = (e) => {
+      areaSearchTerm = e.target.value;
+      renderAreas();
+    };
+
+    function updateSourceButtons() {
+      const btnAi = document.getElementById('btnAiMode');
+      const btnGran = document.getElementById('btnGranMode');
+      btnAi.style.background = questionSource === 'ai' ? 'var(--purple)' : 'var(--card)';
+      btnAi.style.color = questionSource === 'ai' ? '#fff' : '#7c3aed';
+      btnGran.style.background = questionSource === 'gran' ? 'var(--blue)' : 'var(--card)';
+      btnGran.style.color = questionSource === 'gran' ? '#fff' : 'var(--blue-dark)';
+    }
+
     document.getElementById('btnSelectAll').onclick = () => {
-      const activeDiscs = aiMode ? aiDisciplines : disciplines;
+      const activeDiscs = getActiveDisciplines();
       if (selectedDiscs.size === activeDiscs.length) selectedDiscs.clear();
       else activeDiscs.forEach(d => selectedDiscs.add(d.id));
       renderDisciplines();
     };
 
-    document.getElementById('btnAiMode').onclick = (e) => {
-      aiMode = !aiMode;
+    document.getElementById('btnAiMode').onclick = () => {
+      questionSource = questionSource === 'ai' ? 'bank' : 'ai';
       selectedDiscs.clear();
-      const btn = e.currentTarget;
-      if (aiMode) {
-        btn.style.background = 'var(--purple)';
-        btn.style.color = '#fff';
-      } else {
-        btn.style.background = 'var(--card)';
-        btn.style.color = '#7c3aed';
-      }
+      selectedAreas.clear();
+      updateSourceButtons();
+      updateAreasList();
+      renderDisciplines();
+    };
+
+    document.getElementById('btnGranMode').onclick = () => {
+      questionSource = questionSource === 'gran' ? 'bank' : 'gran';
+      selectedDiscs.clear();
+      selectedAreas.clear();
+      updateSourceButtons();
+      updateAreasList();
       renderDisciplines();
     };
 
@@ -1339,10 +1514,21 @@ Regras:
 
     document.addEventListener('keydown', (e) => {
       if (document.getElementById('quizView').classList.contains('hidden')) return;
+      const q = sessionPool[currentIndex];
       if (!answeredCurrent) {
-        if (e.key === '1' || e.key.toLowerCase() === 'c') handleAnswer(1);
-        if (e.key === '2' || e.key.toLowerCase() === 'e') handleAnswer(0);
-        if (e.key.toLowerCase() === 'p') nextQuestion();
+        if (q && q.options && q.options.length > 0) {
+          const k = e.key.toLowerCase();
+          const idxMap = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, 'a': 0, 'b': 1, 'c': 2, 'd': 3, 'e': 4 };
+          if (k in idxMap && q.options[idxMap[k]]) {
+            handleMcAnswer(q.options[idxMap[k]].id);
+          } else if (k === 'p') {
+            nextQuestion();
+          }
+        } else {
+          if (e.key === '1' || e.key.toLowerCase() === 'c') handleAnswer(1);
+          if (e.key === '2' || e.key.toLowerCase() === 'e') handleAnswer(0);
+          if (e.key.toLowerCase() === 'p') nextQuestion();
+        }
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         nextQuestion();
@@ -1352,13 +1538,16 @@ Regras:
     // Init
     async function init() {
       try {
-        const [dRes, qRes, adminAiRes, constAiRes, penAiRes, extraAiRes, ...mdResList] = await Promise.all([
+        const [dRes, qRes, adminAiRes, constAiRes, penAiRes, extraAiRes, granAdminRes, granConstRes, granInfoRes, ...mdResList] = await Promise.all([
           fetch('./my_disciplines.json'),
           fetch('./response.json'),
           fetch('./admin.json').catch(() => null),
           fetch('./const.json').catch(() => null),
           fetch('./pen.json').catch(() => null),
           fetch('./extra.json').catch(() => null),
+          fetch('./gran_admin.json').catch(() => null),
+          fetch('./gran_const.json').catch(() => null),
+          fetch('./gran_info.json').catch(() => null),
           ...noteFiles.map(nf => fetch('./' + nf.file).catch(() => null))
         ]);
         disciplines = await dRes.json();
@@ -1368,13 +1557,26 @@ Regras:
         const penAi = penAiRes && penAiRes.ok ? await penAiRes.json() : [];
         const extraAi = extraAiRes && extraAiRes.ok ? await extraAiRes.json() : [];
         aiQuestions = [...adminAi, ...constAi, ...penAi, ...extraAi];
+        const granAdmin = granAdminRes && granAdminRes.ok ? await granAdminRes.json() : [];
+        const granConst = granConstRes && granConstRes.ok ? await granConstRes.json() : [];
+        const granInfo = granInfoRes && granInfoRes.ok ? await granInfoRes.json() : [];
+        granQuestions = [...granAdmin, ...granConst, ...granInfo];
+        const granDiscMap = {
+          11: 'Direito Administrativo (Gran)',
+          12: 'Direito Constitucional (Gran)',
+          16: 'Informática (Gran)'
+        };
+        const granDiscIds = [...new Set(granQuestions.map(q => q.discipline_id))];
+        granDisciplines = granDiscIds.map(id => ({
+          id,
+          name: granDiscMap[id] || disciplines.find(d => d.id === id)?.name || `Disciplina ${id}`
+        }));
         const mdTexts = await Promise.all(mdResList.map(r => r && r.ok ? r.text() : ''));
         noteSections = [];
         noteFiles.forEach((nf, idx) => {
           if (mdTexts[idx]) noteSections.push(...parseMarkdownSections(nf, mdTexts[idx]));
         });
-        allAreas = [...new Set(questions.map(q => q.area).filter(Boolean))].sort();
-        renderAreas();
+        updateAreasList();
         updateTopStats();
         document.getElementById('loadingView').classList.add('hidden');
         showHome();
