@@ -526,6 +526,12 @@
       margin-right: 6px;
       vertical-align: middle;
     }
+    .current-section-highlight {
+      background: #f0f9ff;
+      border: 2px solid var(--blue) !important;
+      border-radius: 14px;
+      padding: 14px 16px !important;
+    }
     .current-question-highlight {
       background: var(--blue-light);
       border-left: 4px solid var(--blue);
@@ -734,8 +740,8 @@
       </div>
       <div class="explanation-box" id="explanationBox"></div>
       <div id="noteShortcutWrap" class="hidden" style="margin-top:4px;">
-        <button class="btn btn-outline" id="btnViewInNote" style="padding:8px 14px; font-size:0.85rem; border-color:var(--blue); color:var(--blue-dark);">
-          <i data-lucide="book-open-check" style="width:16px;height:16px;"></i> <span id="btnViewInNoteLabel">Ver na minha nota</span>
+        <button class="btn btn-outline" id="btnViewFullMd" style="padding:8px 14px; font-size:0.85rem; border-color:var(--blue); color:var(--blue-dark);">
+          <i data-lucide="file-text" style="width:16px;height:16px;"></i> <span id="btnViewFullMdLabel">Ver .md</span>
         </button>
       </div>
     </div>
@@ -746,7 +752,10 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="noteModalTitle" style="margin:0; font-size:1.15rem; font-weight:900; color:var(--blue-dark);"></h3>
-        <button class="btn-icon" id="btnCloseNoteModal"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="btn btn-blue hidden" id="btnJumpToMatch" style="padding:6px 12px; font-size:0.78rem; text-transform:none;">🎯 Ir para o trecho</button>
+          <button class="btn-icon" id="btnCloseNoteModal"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+        </div>
       </div>
       <div class="note-body modal-body-scroll" id="noteModalBody"></div>
     </div>
@@ -781,6 +790,7 @@
     let activeNoteFile = 'admin.md';
     let noteSource = 'all'; // 'all' | 'ai' | 'bank'
     let currentMatchedSection = null;
+    let currentNoteFileObj = null;
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); // { [id]: { status: 'correct'|'wrong', count: number } }
     let selectedDiscs = new Set();
     let selectedAreas = new Set();
@@ -1060,35 +1070,61 @@
       });
     }
 
-    function renderNoteBodyWithWeakPoints(sec, linkedQs) {
+    function renderNoteBodyWithWeakPoints(sec, linkedQs, focusQuestion = null) {
       const rawHtml = typeof marked !== 'undefined' ? marked.parse(sec.lines.join('\n')) : sec.lines.join('<br>');
-      const wrongQs = linkedQs.filter(q => progress[q.id]?.status === 'wrong');
-      if (wrongQs.length === 0) return rawHtml;
+      if (!focusQuestion) return rawHtml;
 
-      const wrongKeywords = new Map();
-      wrongQs.forEach(q => {
-        getKeywords(q.title + ' ' + stripHtml(q.description)).forEach(kw => {
-          wrongKeywords.set(kw, (wrongKeywords.get(kw) || 0) + 1);
-        });
-      });
+      const qKeywords = getKeywords(
+        (focusQuestion.title || '') + ' ' +
+        (focusQuestion.area || '') + ' ' +
+        stripHtml(focusQuestion.description || '') + ' ' +
+        stripHtml(focusQuestion.explanation || '')
+      );
+      if (qKeywords.length === 0) return rawHtml;
 
+      const isWrong = progress[focusQuestion.id]?.status === 'wrong';
       const container = document.createElement('div');
       container.innerHTML = rawHtml;
-      const blocks = container.querySelectorAll('p, li');
-      blocks.forEach(el => {
+      const blocks = [...container.querySelectorAll('p, li, tr')].filter(el => !el.querySelector('p, li'));
+
+      let bestScore = 0;
+      const scored = blocks.map(el => {
         const textNorm = normalizeText(el.textContent);
-        let errWeight = 0;
-        wrongKeywords.forEach((cnt, kw) => {
-          if (cnt >= 1 && textNorm.includes(kw)) errWeight += cnt;
+        if (el.textContent.trim().length < 12) return { el, score: 0 };
+        let hits = 0;
+        qKeywords.forEach(kw => {
+          if (textNorm.includes(kw)) hits++;
         });
-        if (errWeight >= 2 && el.textContent.trim().length > 20 && !el.querySelector('p, li')) {
-          el.classList.add('weak-point-highlight');
-          const tag = document.createElement('span');
-          tag.className = 'weak-tag';
-          tag.textContent = '⚠️ Ponto de atenção';
-          el.prepend(tag);
-        }
+        if (hits > bestScore) bestScore = hits;
+        return { el, score: hits };
       });
+
+      const minScore = bestScore >= 2 ? bestScore : 1;
+      if (bestScore >= 1) {
+        let markedCount = 0;
+        scored.forEach(({ el, score }) => {
+          if (score === minScore && markedCount < 2) {
+            markedCount++;
+            el.classList.add('current-question-highlight');
+            if (isWrong) el.classList.add('weak-point-highlight');
+            el.dataset.qMatch = '1';
+            el.dataset.qScore = String(score);
+
+            const targetEl = el.tagName === 'TR' ? (el.querySelector('td, th') || el) : el;
+            const qTag = document.createElement('span');
+            qTag.className = 'current-q-tag';
+            qTag.textContent = '🎯 Trecho da questão atual';
+            targetEl.prepend(qTag);
+
+            if (isWrong) {
+              const wTag = document.createElement('span');
+              wTag.className = 'weak-tag';
+              wTag.textContent = '⚠️ Ponto de atenção';
+              targetEl.prepend(wTag);
+            }
+          }
+        });
+      }
       return container.innerHTML;
     }
 
@@ -1347,9 +1383,12 @@ Regras:
       nextBtn.textContent = currentIndex + 1 < sessionPool.length ? 'Continuar' : 'Finalizar';
 
       currentMatchedSection = findMatchingNoteSection(q);
+      currentNoteFileObj = noteFiles.find(nf => nf.discIds.includes(q.discipline_id)) || null;
       const shortcutWrap = document.getElementById('noteShortcutWrap');
-      if (currentMatchedSection) {
-        document.getElementById('btnViewInNoteLabel').textContent = `Ver na minha nota: ${currentMatchedSection.heading}`;
+      if (currentNoteFileObj) {
+        document.getElementById('btnViewFullMdLabel').textContent = currentMatchedSection
+          ? `Ver ${currentNoteFileObj.file} — ${currentMatchedSection.heading}`
+          : `Ver ${currentNoteFileObj.file} (${currentNoteFileObj.label})`;
         shortcutWrap.classList.remove('hidden');
       } else {
         shortcutWrap.classList.add('hidden');
@@ -1441,17 +1480,55 @@ Regras:
     });
     document.getElementById('btnBackFromNotes').onclick = showHome;
     document.getElementById('btnBackFromNotebook').onclick = showHome;
-    document.getElementById('btnViewInNote').onclick = () => {
-      if (!currentMatchedSection) return;
-      const linkedQs = getQuestionsForSection(currentMatchedSection);
+    function scrollToBestQuestionMatch() {
       const modalBody = document.getElementById('noteModalBody');
-      document.getElementById('noteModalTitle').textContent = `${currentMatchedSection.fileLabel} — ${currentMatchedSection.heading}`;
-      modalBody.innerHTML = renderNoteBodyWithWeakPoints(currentMatchedSection, linkedQs);
+      const matches = [...modalBody.querySelectorAll('[data-q-match="1"]')];
+      let target = null;
+      if (matches.length) {
+        matches.sort((a, b) => Number(b.dataset.qScore || 0) - Number(a.dataset.qScore || 0));
+        target = matches[0];
+      } else {
+        target = modalBody.querySelector('.current-section-highlight');
+      }
+      document.getElementById('btnJumpToMatch').classList.toggle('hidden', !target);
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    }
+
+    document.getElementById('btnJumpToMatch').onclick = scrollToBestQuestionMatch;
+
+    document.getElementById('btnViewFullMd').onclick = () => {
+      if (!currentNoteFileObj && !currentMatchedSection) return;
+      const q = sessionPool[currentIndex];
+      const modalBody = document.getElementById('noteModalBody');
+      if (currentMatchedSection) {
+        const linkedQs = getQuestionsForSection(currentMatchedSection);
+        document.getElementById('noteModalTitle').textContent = `${currentMatchedSection.fileLabel} — ${currentMatchedSection.heading}`;
+        modalBody.innerHTML = renderNoteBodyWithWeakPoints(currentMatchedSection, linkedQs, q);
+      } else {
+        const secs = noteSections.filter(s => s.file === currentNoteFileObj.file);
+        document.getElementById('noteModalTitle').textContent = `${currentNoteFileObj.label} (${currentNoteFileObj.file})`;
+        if (!secs.length) {
+          modalBody.innerHTML = '<p style="color:var(--muted);font-weight:700;">Nenhuma seção encontrada neste arquivo.</p>';
+        } else {
+          modalBody.innerHTML = secs.map(sec => `
+            <div style="margin-bottom:20px; padding-bottom:14px; border-bottom:2px solid var(--bg);">
+              <h4 style="margin:0 0 8px; color:var(--blue-dark);">${sec.heading}</h4>
+              ${renderNoteBodyWithWeakPoints(sec, getQuestionsForSection(sec), null)}
+            </div>
+          `).join('');
+        }
+      }
       document.getElementById('noteModal').classList.remove('hidden');
       lucide.createIcons();
+      scrollToBestQuestionMatch();
     };
     document.getElementById('btnCloseNoteModal').onclick = () => {
       document.getElementById('noteModal').classList.add('hidden');
+      document.getElementById('noteModalBody').innerHTML = '';
     };
     document.getElementById('btnDownloadMd').onclick = downloadNotebookMd;
     document.getElementById('btnTrue').onclick = () => handleAnswer(1);

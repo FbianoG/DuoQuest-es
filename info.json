@@ -2878,5 +2878,726 @@
     "isTrue": 1,
     "discipline_id": 16,
     "area": "Noções de Informática"
-  }
+  },
+  {
+"id": 9500321,
+"title": "[Malwares - Rootkit] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O rootkit é um software malicioso avançado que se oculta nas camadas mais profundas do sistema operacional com o objetivo principal de mascarar a presença de outros malwares e impedir sua detecção por programas antivírus.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">A função central do rootkit é garantir persistência e invisibilidade para pragas digitais no sistema comprometido.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500322,
+"title": "[Malwares - Rootkit] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O rootkit é um malware cuja única função é exibir banners publicitários pop-up na tela do navegador para gerar cliques em anúncios.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Quem exibe anúncios indesejados é o adware; o rootkit atua nas camadas profundas do sistema para ocultar outros malwares.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500323,
+"title": "[Malwares - Cryptojacker] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O cryptojacker (minerador oculto) é um programa malicioso que consome recursos de processador e memória do computador da vítima em segundo plano para minerar moedas digitais em benefício dos invasores.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O cryptojacking sequestra o poder computacional da máquina para minerar criptomoedas sem autorização.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500324,
+"title": "[Malwares - Cryptojacker] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O cryptojacker caracteriza-se por criptografar todos os documentos pessoais do usuário e exibir uma tela exigindo pagamento de resgate para devolver os arquivos.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Sequestrar arquivos e exigir resgate é característica do ransomware; o cryptojacker usa a CPU/memória para minerar criptomoedas ocultamente.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500325,
+"title": "[Malwares - Ransomware] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O ransomware funciona como um sequestro digital, bloqueando o acesso aos arquivos pessoais ou a todo o sistema e exigindo o pagamento de um resgate para liberar a chave de acesso.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Definição clássica de ransomware.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500326,
+"title": "[Golpes - Phishing] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O phishing é uma técnica de engenharia social em que criminosos criam e-mails, páginas ou mensagens falsas idênticas às de instituições reais para induzir a vítima a entregar senhas ou dados bancários.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O phishing explora a confiança e a engenharia social para roubar credenciais.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500327,
+"title": "[Malwares - Spyware] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O spyware é um programa espião que roda escondido no computador com a função principal de coletar informações de uso, sites visitados, senhas e hábitos de navegação sem o consentimento do usuário.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O spyware monitora silenciosamente a atividade do usuário para coletar dados.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500328,
+"title": "[Malwares - Adware] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O adware é um código autônomo que se espalha sozinho pelas redes explorando falhas de segurança sem exibir nenhum anúncio ao usuário.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">O adware é focado em exibir anúncios indesejados em excesso; o código autônomo que se espalha sozinho na rede é o worm.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500329,
+"title": "[Malwares - Trojan] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O Cavalo de Troia (Trojan) esconde-se dentro de algo aparentemente útil ou inofensivo, como um jogo ou utilitário, e, quando executado, pode criar uma porta de entrada para que invasores assumam o controle da máquina.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O Trojan depende da execução pelo usuário, disfarçando-se de programa legítimo.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500330,
+"title": "[Malwares - Worm] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O worm exige obrigatoriamente que o usuário clique em um arquivo executável anexado a um e-mail para conseguir se propagar para outros computadores da rede.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">O worm é autônomo e se espalha sozinho explorando falhas de segurança em redes e sistemas, sem necessidade de clique do usuário.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500331,
+"title": "[Malwares - Cryptojacker x Spyware] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Um computador que apresenta aquecimento anormal e alto consumo constante de CPU em segundo plano sem programas pesados abertos pode estar infectado por um cryptojacker.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">A mineração oculta de criptomoedas (cryptojacker) consome intensamente CPU e memória.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500332,
+"title": "[Malwares - Phishing x Rootkit] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O phishing instala-se exclusivamente no núcleo (kernel) do sistema operacional para impedir que o antivírus detecte outros vírus.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Quem se esconde nas camadas profundas do sistema para mascarar outros malwares é o rootkit; phishing é golpe de engenharia social.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500333,
+"title": "[Processamento - Online] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No processamento online, as informações são processadas no mesmo momento em que são registradas, com interação direta entre o operador e o sistema, como ocorre em compras com cartão, recarga de celular e transações via Pix.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O processamento online trata a transação no momento do registro sem agrupar em lotes.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500334,
+"title": "[Processamento - Online x Lote] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Transações via Pix e compras com cartão de débito são exemplos típicos de processamento em lote (batch), pois ficam armazenadas até a madrugada para serem processadas juntas.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Pix e cartão de débito são exemplos de processamento online; folha de pagamento e emissão de faturas/boletos são exemplos de processamento em lote (batch).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500335,
+"title": "[Processamento - Tempo Real] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No processamento em tempo real (real time), o tempo de resposta extremamente curto é o fator mais crítico para gerar controle contínuo e automático, como em sistemas de GPS, piloto automático de aviões e controle de tráfego aéreo.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O processamento em tempo real exige resposta imediata e sequenciada para controle crítico.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500336,
+"title": "[Processamento - Lote (Batch)] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No processamento em lote (batch), os dados são coletados e agrupados ao longo de um período para serem processados de uma só vez, geralmente em horários de menor movimento, como na folha de pagamento e emissão de contas de água e luz.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O processamento em lote otimiza recursos ao executar grandes volumes acumulados em horários ociosos.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500337,
+"title": "[Processamento - Offline] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No processamento offline, não há conexão direta em tempo real entre o terminal de entrada e o servidor central; os dados são salvos em um dispositivo intermediário e enviados posteriormente, como em leituras de medidores sincronizadas mais tarde.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">No processamento offline, a coleta ocorre desconectada da rede central e a sincronização acontece depois.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500338,
+"title": "[Processamento - Offline] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O piloto automático de um avião e o controle de tráfego aéreo utilizam processamento offline, gravando dados em fitas para sincronizar apenas no dia seguinte.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Piloto automático e tráfego aéreo exigem processamento em tempo real (real time).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500339,
+"title": "[Armazenamento - SSD SATA vs. NVMe] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Um SSD SATA utiliza a interface SATA e atinge velocidades de até cerca de 550 MB/s, enquanto um SSD NVMe utiliza a interface PCIe e pode ultrapassar velocidades de 3.000 MB/s.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O barramento PCIe elimina o gargalo da interface SATA, permitindo que SSDs NVMe superem 3.000 MB/s.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500340,
+"title": "[Armazenamento - SSD SATA vs. NVMe] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">O SSD SATA alcança velocidades superiores a 3.000 MB/s por usar o barramento PCIe, enquanto o SSD NVMe limita-se a 550 MB/s.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Os valores e interfaces foram invertidos: SSD SATA (interface SATA, até ~550 MB/s); SSD NVMe (interface PCIe, acima de 3.000 MB/s).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500341,
+"title": "[Memórias - Cache SRAM] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A memória Cache (SRAM), presente nos níveis L1, L2 e L3 da CPU, é uma memória volátil ultra-rápida cuja função principal é auxiliar o processador.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">A Cache (SRAM) nos níveis L1, L2 e L3 é volátil e ultra-rápida.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500342,
+"title": "[Memórias - Principal DRAM] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Os módulos DDR4 e DDR5 são exemplos de memória principal (DRAM), que é rápida, volátil e utilizada para executar programas e o sistema operacional.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">DDR4 / DDR5 são gerações de memória RAM (DRAM) volátil.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500343,
+"title": "[Memórias - DRAM vs. ROM] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Os módulos de memória DDR4 e DDR5 são memórias não voláteis utilizadas exclusivamente para guardar o chip da BIOS na placa-mãe.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">DDR4 e DDR5 são memórias RAM (DRAM) voláteis; o chip da BIOS utiliza memória não volátil ROM / EEPROM.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500344,
+"title": "[Memórias - ROM / EEPROM] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A memória ROM / EEPROM, utilizada no chip da BIOS da placa-mãe para inicializar o hardware básico, é volátil e perde seus dados ao desligar o computador.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">A memória ROM / EEPROM é não volátil, preservando a BIOS sem energia elétrica.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500345,
+"title": "[Memórias - Cache vs. HD] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Em termos de velocidade de acesso, o disco rígido (HD) é mais rápido do que a memória Cache L1 da CPU e do que a memória principal DDR5.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">O HD é a unidade de armazenamento mais lenta dessa hierarquia; a Cache L1 é a mais rápida.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500346,
+"title": "[Memórias - Flash Não Volátil] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Tanto o HD tradicional quanto a memória Flash (SSD / NVMe) são memórias voláteis que exigem energia constante para não apagar os arquivos do usuário.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Tanto o HD quanto a memória Flash (SSD / NVMe) são não voláteis.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500347,
+"title": "[Windows - Atalhos Win + M e Win + Shift + M] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Windows, pressionar Win + M minimiza todas as janelas abertas, enquanto pressionar Win + Shift + M restaura (maximiza de volta) as janelas minimizadas.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Win + M minimiza tudo; Win + Shift + M restaura as janelas minimizadas.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500348,
+"title": "[Windows - Atalho Win + M] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Windows, o atalho Win + M tem a função de fechar permanentemente todos os programas abertos e desligar o computador.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Win + M apenas minimiza todas as janelas abertas sem fechar os programas.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500349,
+"title": "[Windows - Ctrl + Alt + Del vs. Ctrl + Shift + Esc] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Windows, o atalho Ctrl + Shift + Esc abre diretamente o Gerenciador de Tarefas, enquanto o atalho Ctrl + Alt + Del abre a Tela de Segurança do sistema.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Ctrl + Shift + Esc vai direto ao Gerenciador de Tarefas; Ctrl + Alt + Del exibe a Tela de Segurança.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500350,
+"title": "[Windows - Tela de Segurança] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Windows, pressionar Win + L abre a Tela de Segurança com opções para trocar de usuário e alterar senha, sem bloquear a tela imediatamente.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Win + L bloqueia a sessão imediatamente; quem abre a Tela de Segurança é Ctrl + Alt + Del.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500351,
+"title": "[Terminal - Navegação cd e cd ..] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Tanto no terminal do Linux quanto no PowerShell do Windows, o comando cd pasta permite entrar em uma pasta e o comando cd .. permite voltar um nível no caminho de diretórios.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">cd pasta acessa o diretório especificado e cd .. retorna ao diretório pai.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500352,
+"title": "[Terminal - Voltar Todo o Caminho] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No PowerShell / Prompt do Windows, o comando cd\\ permite voltar todo o caminho diretamente para o diretório raiz da unidade.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">cd\\ retorna imediatamente à raiz da unidade atual no Windows.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500353,
+"title": "[Terminal - Criar Pasta mkdir] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No terminal do Linux e no PowerShell, o comando mkdir pasta é utilizado para apagar definitivamente uma pasta e todos os seus arquivos.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">mkdir (make directory) serve para criar uma nova pasta; para deletar pasta usa-se rm -r PASTA.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500354,
+"title": "[Terminal - Criar Arquivo Linux vs. PowerShell] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Para criar um arquivo de texto via terminal, utiliza-se o comando touch arquivo.txt no Linux, enquanto no PowerShell pode-se utilizar o comando New-Item arquivo.txt -Value \"123\".",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">touch no Linux e New-Item no PowerShell criam novos arquivos.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500355,
+"title": "[Terminal - Editar Arquivo nano] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Linux, o comando nano arquivo.txt abre um editor de texto simples diretamente no terminal para editar o conteúdo do arquivo.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O nano é um editor de texto em linha de comando amplamente utilizado no Linux.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500356,
+"title": "[Terminal - Ler Arquivo cat] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Linux, o comando cat arquivo.txt tem como função apagar o conteúdo do arquivo e limpar a tela do terminal.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">O comando cat serve para ler e exibir o conteúdo de um arquivo na tela; para limpar a tela usa-se clear.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500357,
+"title": "[Terminal - Renomear PowerShell vs. Linux] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Para renomear um arquivo via linha de comando, usa-se mv nome_antigo.txt novo_nome.txt no Linux e Rename-Item nome_antigo.txt novo_nome.txt no PowerShell.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">No Linux usa-se mv; no PowerShell utiliza-se o cmdlet Rename-Item.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500358,
+"title": "[Terminal - Deletar Pasta rm -r] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No terminal do Linux, o comando rm -r PASTA é utilizado para deletar uma pasta e seu conteúdo de forma recursiva.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">A opção -r (recursive) permite ao comando rm remover diretórios e subarquivos.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500359,
+"title": "[Terminal - Limpar Tela clear] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No terminal do Linux, o comando clear apaga todos os arquivos da pasta atual, enquanto o comando pwd limpa a tela do terminal.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">clear limpa apenas o texto exibido na tela do terminal; pwd mostra o diretório atual.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500360,
+"title": "[Terminal - Copiar vs. Mover] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No terminal do Linux, o comando cp arquivo.txt CAMINHO move o arquivo apagando o original, enquanto mv arquivo.txt CAMINHO cria uma cópia duplicada.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Os comandos foram invertidos: cp copia (mantém o original) e mv move (ou renomeia).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500361,
+"title": "[Terminal - PowerShell Rename-Item] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No PowerShell do Windows, o comando Rename-Item serve exclusivamente para criar novas pastas vazias no disco rígido.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Rename-Item serve para renomear arquivos ou pastas; para criar pasta usa-se mkdir.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500362,
+"title": "[Terminal - Listar Arquivos ls] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Linux, o comando nano serve para listar os arquivos do diretório atual, enquanto o comando ls serve para editar arquivos de texto.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">ls lista os arquivos do diretório e nano abre o editor de texto.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500363,
+"title": "[Office - Guias Comuns PAREI] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">As guias Página Inicial, Arquivo, Revisão, Exibir e Inserir (lembradas pelo mnemônico PAREI) estão presentes em comum no Microsoft Word, no Excel e no PowerPoint.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Página Inicial, Arquivo, Revisão, Exibir e Inserir são guias compartilhadas pelos três principais aplicativos do Office.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500364,
+"title": "[Word - Guia Layout] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Word, a guia Layout concentra recursos como margens, orientação (retrato/paisagem), tamanho do papel, colunas, quebras de seção, recuo e espaçamento entre parágrafos.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Esses são os comandos essenciais da guia Layout do Word.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500365,
+"title": "[Word - Guia Design] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Word, os comandos de temas, cores, fontes padrão do documento, marca d'água, cor da página e bordas da página localizam-se na guia Correspondências.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Esses recursos visuais do documento ficam na guia Design.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500366,
+"title": "[Word - Guia Correspondências] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Word, a guia Correspondências é utilizada para iniciar mala direta e criar envelopes e etiquetas.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Mala direta, envelopes e etiquetas são recursos da guia Correspondências.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500367,
+"title": "[Word - Guia Referências] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Word, recursos como sumário, notas de rodapé, inserir citação, bibliografia, legendas e índice ficam agrupados na guia Referências.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Todos os elementos de referenciação documental ficam na guia Referências.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500368,
+"title": "[Word - Atalho Hiperlink] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Word, o atalho de teclado utilizado para inserir um hiperlink no texto selecionado é Ctrl + K.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Ctrl + K abre a caixa de diálogo para inserir hiperlink no Word.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500369,
+"title": "[Word - Atalho Hiperlink] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Word em português, o atalho Ctrl + K serve para alinhar o texto à direita, enquanto Ctrl + G serve para inserir hiperlink.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Os atalhos foram invertidos: Ctrl + G alinha à direita e Ctrl + K insere hiperlink.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500370,
+"title": "[Extensões Word - .docm] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A extensão .docm no Microsoft Word identifica um documento habilitado para macros no formato Open XML.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">A letra m ao final de .docm, .xlsm e .pptm indica arquivo habilitado para macros.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500371,
+"title": "[Extensões Word - Modelos .dotx / .dotm] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">As extensões .dotx e .dotm correspondem a modelos de documento do Microsoft Word (sem macros e com macros, respectivamente).",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">A letra t (template) em .dotx / .dotm indica modelo do Word.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500372,
+"title": "[Extensões Word - Legados .doc / .dot] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">As extensões .doc e .dot são os formatos modernos mais recentes do Microsoft Word 365 baseados em Open XML com suporte a macros.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">.doc e .dot são os formatos legados das versões 97–2003 do Word.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500373,
+"title": "[Extensões Excel - .xlsm] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Excel, a extensão .xlsm identifica uma pasta de trabalho habilitada para macros.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">.xlsm é a planilha do Excel com suporte a execução de macros.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500374,
+"title": "[Extensões Excel - .xlsb] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A extensão .xlsb corresponde ao formato de planilha binária do Microsoft Excel.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O b em .xlsb indica binária (Binary Workbook).",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500375,
+"title": "[Extensões Excel - .xltx / .xltm] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">As extensões .xltx e .xltm são utilizadas exclusivamente pelo Microsoft PowerPoint para salvar apresentações em modo de exibição automática.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">.xltx e .xltm são modelos de planilha do Excel (sem e com macros).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500376,
+"title": "[Extensões Excel - Legados .xls / .xlt] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">As extensões .xls e .xlt representam os formatos legados (versões 97–2003) de planilhas e modelos do Microsoft Excel.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Formatos anteriores à adoção do padrão Open XML (.xlsx / .xltx).",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500377,
+"title": "[Extensões PowerPoint - .ppsx / .ppsm] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">As extensões .ppsx e .ppsm no Microsoft PowerPoint são utilizadas para salvar apresentações configuradas para abrir diretamente em modo de exibição de slides (Show).",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">.ppsx (sem macros) e .ppsm (com macros) abrem diretamente em Slide Show.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500378,
+"title": "[Extensões PowerPoint - .potx / .potm] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft PowerPoint, a extensão .pptm indica um modelo de apresentação sem macros, enquanto .potx indica uma planilha binária.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">.pptm é apresentação habilitada para macros; .potx / .potm são modelos de apresentação do PowerPoint.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500379,
+"title": "[Extensões PowerPoint - Legados .ppt / .pot] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A extensão .pot no Microsoft PowerPoint refere-se exclusivamente a arquivos de vídeo em alta definição exportados na versão 365.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">.ppt e .pot são os formatos legados (versões 97–2003) de apresentação e modelo do PowerPoint.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500380,
+"title": "[Extensões Office - Macros] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Os arquivos com extensões .docx, .xlsx e .pptx são os formatos padrão que permitem armazenar e executar macros VBA diretamente sem alteração de extensão.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Para habilitar macros no Open XML é necessário salvar com a terminação m: .docm, .xlsm e .pptm.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500381,
+"title": "[Word - Atalho Salvar Como] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Word, pressionar Ctrl + B aciona o comando 'Salvar como', enquanto F12 aplica formatação de negrito.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">No Word em português, Ctrl + B salva, F12 abre 'Salvar como' e Ctrl + N aplica negrito.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500382,
+"title": "[Office - Guias Específicas] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A guia Correspondências (para mala direta, envelopes e etiquetas) é uma guia padrão exclusiva do Microsoft Excel.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">A guia Correspondências pertence ao Microsoft Word.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500383,
+"title": "[Navegadores - F12 DevTools] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Nos navegadores web modernos, pressionar a tecla de função F12 abre as Ferramentas do Desenvolvedor (DevTools).",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">F12 abre o painel DevTools para inspecionar elementos, console e rede.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500384,
+"title": "[Navegadores - F11 vs. F12] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Nos navegadores web, pressionar F12 ativa o modo Tela Cheia, enquanto F11 abre a janela de limpeza de dados de navegação.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">F11 ativa Tela Cheia, F12 abre DevTools e Ctrl + Shift + Delete abre a limpeza de dados.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500385,
+"title": "[Navegadores - Ctrl + L e Ctrl + K] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Nos navegadores web, o atalho Ctrl + L move o foco diretamente para a barra de endereços, enquanto Ctrl + K foca na barra de pesquisa.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Ctrl + L seleciona a URL na barra de endereços; Ctrl + K ativa a busca rápida.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500386,
+"title": "[Navegadores - Ctrl + L] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No navegador web, pressionar Ctrl + L apaga imediatamente todos os favoritos salvos pelo usuário.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Ctrl + L apenas foca na barra de endereços do navegador.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500387,
+"title": "[Excel - PROCV Correspondência Exata] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Na fórmula =PROCV(D2;A1:C10;2;FALSO) do Microsoft Excel, o valor de D2 é procurado na primeira coluna à esquerda da tabela A1:C10 e, encontrando correspondência exata, retorna-se o dado da 2ª coluna na mesma linha.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">O argumento FALSO (ou 0) exige correspondência exata na 1ª coluna da matriz.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500388,
+"title": "[Excel - PROCV Correspondência Aproximada] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Na fórmula =PROCV(A5;A3:C7;3;1) do Excel, o último argumento (1) indica correspondência aproximada, enquanto o número 3 indica que o valor retornado virá da 3ª coluna da matriz A3:C7.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">No PROCV/PROCH, 1 (ou VERDADEIRO) indica correspondência aproximada e 0 (ou FALSO) indica correspondência exata.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500389,
+"title": "[Excel - PROCH] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Na fórmula =PROCH(B3;A3:C7;4;0), o Excel procura o valor de B3 na primeira linha superior da matriz A3:C7 com correspondência exata (0) e retorna o valor correspondente na 4ª linha da mesma coluna.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">PROCH busca horizontalmente na 1ª linha e retorna o item da linha indicada no 3º argumento.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500390,
+"title": "[Excel - PROCV Coluna de Busca] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A função PROCV procura o valor desejado obrigatoriamente na última coluna à direita da tabela e retorna o resultado sempre da primeira linha superior.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">O PROCV procura sempre na primeira coluna à esquerda da matriz e retorna o dado na mesma linha.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500391,
+"title": "[Excel - Operadores ! e &] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Excel, o sinal de exclamação (!) é o operador de concatenação de textos, enquanto o e comercial (&) referencia células de outra planilha.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Os operadores foram invertidos: ! referencia outra planilha e & concatena textos.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500392,
+"title": "[Excel - MAIOR vs. MÁXIMO] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Enquanto MÁXIMO retorna apenas o maior número de um intervalo, a função =MAIOR(A1:A10;2) permite retornar uma posição específica no ranking, trazendo o 2º maior valor do intervalo.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">MAIOR e MENOR retornam a $k$-ésima posição do ranking.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500393,
+"title": "[Redes - CAN (Campus Area Network)] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A rede CAN (Campus Area Network) interliga várias LANs em uma área geográfica maior que um único escritório, mas ainda delimitada, como um campus universitário, uma base militar ou um grande complexo de edifícios de uma mesma empresa.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">A CAN cobre múltiplos prédios de um mesmo campus ou complexo corporativo/militar.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500394,
+"title": "[Redes - CAN vs. PAN] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Uma rede CAN limita-se ao alcance de poucos metros ao redor de um único indivíduo, como a conexão Bluetooth entre um celular e um relógio inteligente.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">A conexão pessoal de curtíssimo alcance via Bluetooth é uma PAN (Personal Area Network).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500395,
+"title": "[Redes - PAN] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A conexão via Bluetooth entre um smartphone, um fone de ouvido sem fio e um smartwatch é um exemplo clássico de rede PAN (Personal Area Network).",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">Dispositivos pessoais em raio de poucos metros formam uma PAN.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500396,
+"title": "[Redes - WAN e Internet] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">A Internet é considerada o maior e mais conhecido exemplo de rede WAN (Wide Area Network) em escala global, interligando redes menores por cidades, estados, países e continentes.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#009966;\">Gabarito: Verdadeiro<p style=\"text-align:justify;\">A Internet é a maior WAN do mundo.",
+"isTrue": 1,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500397,
+"title": "[Redes - LAN vs. CAN] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Uma rede LAN interliga países e continentes inteiros, enquanto uma rede WAN restringe-se exclusivamente a uma residência ou pequeno escritório.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Os conceitos foram invertidos: LAN é local (residência/escritório) e WAN é de longa distância (países/continentes).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500398,
+"title": "[Excel - Operadores : e ;] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">No Microsoft Excel, o operador dois-pontos (:) significa 'e' (apenas células isoladas), enquanto o ponto e vírgula (;) significa 'até' (intervalo contínuo).",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">: significa até (intervalo contínuo) e ; significa e (células/argumentos separados).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500399,
+"title": "[Navegadores - Ctrl + D] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Nos navegadores web, o atalho Ctrl + D abre o painel DevTools para inspecionar o código-fonte HTML da página.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Ctrl + D adiciona a página aos Favoritos; quem abre o DevTools é F12.",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+},
+{
+"id": 9500400,
+"title": "[Redes - CAN] Gerado por IA - Simulado",
+"description": "<p style=\"text-align:justify;\">Uma base militar ou um campus universitário com vários prédios interligados por redes locais constitui um exemplo típico de rede PAN.",
+"explanation": "<p style=\"text-align:justify;\"><span style=\"color:#ff0000;\">Gabarito: Falso<p style=\"text-align:justify;\">Campus universitário e base militar são exemplos clássicos de rede CAN (Campus Area Network).",
+"isTrue": 0,
+"discipline_id": 16,
+"area": "Noções de Informática"
+}
+
 ]
