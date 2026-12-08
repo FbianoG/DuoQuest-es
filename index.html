@@ -760,7 +760,8 @@
       { id: 11, name: 'Direito Administrativo (IA)' },
       { id: 12, name: 'Direito Constitucional (IA)' },
       { id: 13, name: 'Direito Penal (IA)' },
-      { id: 15, name: 'Legislação Extravagante (IA)' }
+      { id: 15, name: 'Legislação Extravagante (IA)' },
+      { id: 16, name: 'Informática (IA)' }
     ];
     let aiQuestions = [];
     let granDisciplines = [];
@@ -773,7 +774,8 @@
       { file: 'pen.md', label: 'Direito Penal', discIds: [2, 13, 1] },
       { file: 'extra.md', label: 'Leg. Extravagante', discIds: [15, 4, 5, 6, 7, 10] },
       { file: 'gm.md', label: 'Guardas Municipais', discIds: [8, 15] },
-      { file: 'susp.md', label: 'SUSP', discIds: [9] }
+      { file: 'susp.md', label: 'SUSP', discIds: [9] },
+      { file: 'info.md', label: 'Informática', discIds: [16] }
     ];
     let noteSections = [];
     let activeNoteFile = 'admin.md';
@@ -1538,13 +1540,14 @@ Regras:
     // Init
     async function init() {
       try {
-        const [dRes, qRes, adminAiRes, constAiRes, penAiRes, extraAiRes, granAdminRes, granConstRes, granInfoRes, ...mdResList] = await Promise.all([
+        const [dRes, qRes, adminAiRes, constAiRes, penAiRes, extraAiRes, infoAiRes, granAdminRes, granConstRes, granInfoRes, ...mdResList] = await Promise.all([
           fetch('./my_disciplines.json'),
           fetch('./response.json'),
           fetch('./admin.json').catch(() => null),
           fetch('./const.json').catch(() => null),
           fetch('./pen.json').catch(() => null),
           fetch('./extra.json').catch(() => null),
+          fetch('./info.json').catch(() => null),
           fetch('./gran_admin.json').catch(() => null),
           fetch('./gran_const.json').catch(() => null),
           fetch('./gran_info.json').catch(() => null),
@@ -1556,7 +1559,8 @@ Regras:
         const constAi = constAiRes && constAiRes.ok ? await constAiRes.json() : [];
         const penAi = penAiRes && penAiRes.ok ? await penAiRes.json() : [];
         const extraAi = extraAiRes && extraAiRes.ok ? await extraAiRes.json() : [];
-        aiQuestions = [...adminAi, ...constAi, ...penAi, ...extraAi];
+        const infoAi = infoAiRes && infoAiRes.ok ? await infoAiRes.json() : [];
+        aiQuestions = [...adminAi, ...constAi, ...penAi, ...extraAi, ...infoAi];
         const granAdmin = granAdminRes && granAdminRes.ok ? await granAdminRes.json() : [];
         const granConst = granConstRes && granConstRes.ok ? await granConstRes.json() : [];
         const granInfo = granInfoRes && granInfoRes.ok ? await granInfoRes.json() : [];
